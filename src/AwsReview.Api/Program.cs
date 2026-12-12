@@ -16,6 +16,11 @@ builder.Services.AddApiRateLimiting();
 builder.Services.AddFrontendCors(builder.Configuration);
 builder.Services.AddApiOpenApi();
 
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddHostedService<ViteDevServerService>();
+}
+
 var app = builder.Build();
 
 app.UseApiOpenApi();
