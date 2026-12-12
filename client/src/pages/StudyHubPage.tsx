@@ -1,42 +1,46 @@
-import { useState } from 'react';
 import type { AwsDomain, PublicSection } from '../types/aws';
+import { useDirectionalState } from '../hooks/useDirectionalState';
 import { PublicHeader } from '../components/PublicHeader';
-import { ExamBlueprintStrip } from '../components/ExamBlueprintStrip';
+import { ExamOverviewView } from '../components/overview/ExamOverviewView';
 import { StudyTrackView } from '../components/StudyTrackView';
-import { ReviewerLibraryView } from '../components/ReviewerLibraryView';
 import { PracticeExamView } from '../components/PracticeExamView';
 import { SubmitNoteView } from '../components/SubmitNoteView';
-import { DomainSidebar } from '../components/DomainSidebar';
 
-// Public study hub rendered at "/" with asymmetric editorial layout and no admin controls.
+const SECTION_ORDER: readonly PublicSection[] = ['overview', 'track', 'exam', 'submit'];
+const DOMAIN_ORDER: readonly AwsDomain[] = ['CloudConcepts', 'Security', 'Technology', 'Billing'];
+
+// Viewport-locked AWS Cloudscape shell ("/") with directional horizontal and vertical transitions.
 export function StudyHubPage() {
-  const [activeSection, setActiveSection] = useState<PublicSection>('track');
-  const [selectedDomain, setSelectedDomain] = useState<AwsDomain | 'All'>('All');
+  const section = useDirectionalState(SECTION_ORDER, 'overview', 'horizontal');
+  const domain = useDirectionalState(DOMAIN_ORDER, 'CloudConcepts', 'vertical');
+
+  const handleOpenDomainTrack = (targetDomain: AwsDomain) => {
+    domain.setValue(targetDomain);
+    section.setValue('track');
+  };
 
   return (
-    <div className="min-h-screen bg-[#fafaf7] text-[#181816]">
-      <PublicHeader activeSection={activeSection} onSelectSection={setActiveSection} />
-      <ExamBlueprintStrip selectedDomain={selectedDomain} onSelectDomain={setSelectedDomain} />
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f2f3f3] text-[#16191f]">
+      <PublicHeader activeSection={section.value} onSelectSection={section.setValue} />
 
-      <main className="mx-auto grid max-w-6xl gap-8 px-5 py-8 sm:px-8 lg:grid-cols-12">
-        <section className="lg:col-span-8">
-          {activeSection === 'track' && (
-            <StudyTrackView
-              selectedDomain={selectedDomain}
-              onOpenReviewers={() => setActiveSection('reviewers')}
+      <main className="mx-auto min-h-0 w-full max-w-[1400px] flex-1 overflow-y-auto px-4 py-3 sm:px-8 lg:overflow-hidden 2xl:py-5">
+        <div key={section.value} className={`${section.enterClass} h-full min-h-0`}>
+          {section.value === 'overview' && (
+            <ExamOverviewView
+              onOpenDomainTrack={handleOpenDomainTrack}
+              onSelectSection={section.setValue}
             />
           )}
-          {activeSection === 'reviewers' && <ReviewerLibraryView selectedDomain={selectedDomain} />}
-          {activeSection === 'exam' && <PracticeExamView />}
-          {activeSection === 'submit' && <SubmitNoteView />}
-        </section>
-
-        <div className="lg:col-span-4">
-          <DomainSidebar
-            selectedDomain={selectedDomain}
-            onSelectDomain={setSelectedDomain}
-            onSelectSection={setActiveSection}
-          />
+          {section.value === 'track' && (
+            <StudyTrackView
+              selectedDomain={domain.value}
+              domainEnterClass={domain.enterClass}
+              onSelectDomain={domain.setValue}
+              onSelectSection={section.setValue}
+            />
+          )}
+          {section.value === 'exam' && <PracticeExamView onSelectSection={section.setValue} />}
+          {section.value === 'submit' && <SubmitNoteView />}
         </div>
       </main>
     </div>

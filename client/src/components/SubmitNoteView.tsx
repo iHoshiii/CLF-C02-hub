@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { CLF_C02_DOMAINS, type AwsDomain } from '../types/aws';
+import { CLF_C02_DOMAINS } from '../data/clfC02Domains';
+import type { AwsDomain } from '../types/aws';
 import { MarkdownPreview } from './MarkdownPreview';
 
-// Community reviewer submission shell ready to call POST /api/reviewers/submit in Step 2.
+// Cloudscape two-column community submission form prepared for Step 2 API wiring.
 export function SubmitNoteView() {
   const [title, setTitle] = useState('');
   const [domain, setDomain] = useState<AwsDomain>('CloudConcepts');
@@ -14,111 +15,110 @@ export function SubmitNoteView() {
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    setFeedback('Submission form shell validated. Live POST /api/reviewers/submit wiring comes in Step 2.');
+    setFeedback('Form validated. Live POST /api/reviewers/submit wiring comes in Step 2.');
   };
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h2 className="font-serif text-2xl font-semibold text-[#181816]">Submit Community Reviewer</h2>
-        <p className="mt-1 text-sm text-[#5c5c56]">
-          New submissions enter the moderation queue as Pending until reviewed and approved.
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-4 border border-[#e4e4de] bg-white p-6">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-xs font-medium text-[#363632]">
-            Title
-            <input
-              type="text"
-              required
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Amazon S3 Storage Classes Summary"
-              className="mt-1.5 w-full border border-[#d4d4cc] px-3 py-2 text-sm text-[#181816] focus:border-[#181816] focus:outline-none"
-            />
-          </label>
-
-          <label className="block text-xs font-medium text-[#363632]">
-            AWS Domain
-            <select
-              value={domain}
-              onChange={(e) => setDomain(e.target.value as AwsDomain)}
-              className="mt-1.5 w-full border border-[#d4d4cc] bg-white px-3 py-2 text-sm text-[#181816] focus:border-[#181816] focus:outline-none"
-            >
-              {CLF_C02_DOMAINS.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.label} ({item.weight}%)
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-xs font-medium text-[#363632]">
-            Contributor Name
-            <input
-              type="text"
-              required
-              value={contributor}
-              onChange={(e) => setContributor(e.target.value)}
-              placeholder="Your name or handle"
-              className="mt-1.5 w-full border border-[#d4d4cc] px-3 py-2 text-sm text-[#181816] focus:border-[#181816] focus:outline-none"
-            />
-          </label>
-
-          <label className="block text-xs font-medium text-[#363632]">
-            Source URL (optional)
-            <input
-              type="url"
-              value={sourceUrl}
-              onChange={(e) => setSourceUrl(e.target.value)}
-              placeholder="https://docs.aws.amazon.com/..."
-              className="mt-1.5 w-full border border-[#d4d4cc] px-3 py-2 text-sm text-[#181816] focus:border-[#181816] focus:outline-none"
-            />
-          </label>
-        </div>
-
+    <form onSubmit={handleSubmit} className="grid h-full min-h-0 gap-4 overflow-hidden lg:grid-cols-12 2xl:gap-5">
+      <div className="flex min-h-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-5">
         <div>
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#363632]">Markdown Notes</span>
-            <button
-              type="button"
-              onClick={() => setPreviewMode((prev) => !prev)}
-              className="font-mono text-xs text-[#5c5c56] underline underline-offset-4 hover:text-[#181816]"
-            >
-              {previewMode ? 'Edit Markdown' : 'Preview'}
-            </button>
+          <div className="border-b border-[#e9ebed] bg-[#fafafa] px-5 py-3 2xl:px-6 2xl:py-4">
+            <h1 className="text-base font-bold text-[#16191f] 2xl:text-lg">Submit reviewer note</h1>
+            <p className="mt-0.5 text-xs text-[#5f6b7a]">Reviewed by admin before publishing</p>
           </div>
 
+          <div className="space-y-2.5 p-5 2xl:space-y-3.5 2xl:p-6">
+            <label className="block text-xs font-semibold text-[#16191f]">
+              Title
+              <input
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Amazon S3 Storage Classes"
+                className="mt-1 w-full rounded-[6px] border border-[#aab7b8] px-3 py-2 text-sm font-normal text-[#16191f] focus:border-[#0972d3] focus:outline-none"
+              />
+            </label>
+
+            <label className="block text-xs font-semibold text-[#16191f]">
+              AWS domain
+              <select
+                value={domain}
+                onChange={(e) => setDomain(e.target.value as AwsDomain)}
+                className="mt-1 w-full rounded-[6px] border border-[#aab7b8] bg-white px-3 py-2 text-sm font-normal text-[#16191f] focus:border-[#0972d3] focus:outline-none"
+              >
+                {CLF_C02_DOMAINS.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label} ({item.weight}%)
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="block text-xs font-semibold text-[#16191f]">
+              Contributor name
+              <input
+                type="text"
+                required
+                value={contributor}
+                onChange={(e) => setContributor(e.target.value)}
+                placeholder="Your name or handle"
+                className="mt-1 w-full rounded-[6px] border border-[#aab7b8] px-3 py-2 text-sm font-normal text-[#16191f] focus:border-[#0972d3] focus:outline-none"
+              />
+            </label>
+
+            <label className="block text-xs font-semibold text-[#16191f]">
+              Source URL (optional)
+              <input
+                type="url"
+                value={sourceUrl}
+                onChange={(e) => setSourceUrl(e.target.value)}
+                placeholder="https://docs.aws.amazon.com/..."
+                className="mt-1 w-full rounded-[6px] border border-[#aab7b8] px-3 py-2 text-sm font-normal text-[#16191f] focus:border-[#0972d3] focus:outline-none"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div className="space-y-2 border-t border-[#e9ebed] bg-[#fafafa] px-6 py-4">
+          <button
+            type="submit"
+            className="w-full rounded-[20px] bg-[#ec7211] px-4 py-2 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#d9610b] active:scale-[0.98]"
+          >
+            Submit for review
+          </button>
+          {feedback && <p className="aws-panel-enter text-xs text-[#414d5c]">{feedback}</p>}
+        </div>
+      </div>
+
+      <div className="flex min-h-0 flex-col overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-7">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#e9ebed] bg-[#fafafa] px-6 py-4">
+          <span className="text-sm font-bold text-[#16191f]">Markdown content</span>
+          <button
+            type="button"
+            onClick={() => setPreviewMode((prev) => !prev)}
+            className="text-sm font-semibold text-[#0972d3] hover:underline"
+          >
+            {previewMode ? 'Edit markdown' : 'Preview'}
+          </button>
+        </div>
+
+        <div className="flex min-h-0 flex-1 p-6">
           {previewMode ? (
-            <div className="mt-1.5 min-h-40 border border-[#e4e4de] bg-[#fafaf7] p-4">
+            <div className="min-h-0 flex-1 overflow-hidden rounded-[6px] border border-[#e9ebed] bg-[#fafafa] p-4">
               <MarkdownPreview content={markdown || '*Nothing to preview yet.*'} />
             </div>
           ) : (
             <textarea
               required
-              rows={7}
               value={markdown}
               onChange={(e) => setMarkdown(e.target.value)}
-              placeholder="Write study notes in GitHub-flavored Markdown..."
-              className="mt-1.5 w-full border border-[#d4d4cc] p-3 font-mono text-xs leading-relaxed text-[#181816] focus:border-[#181816] focus:outline-none"
+              placeholder="Write concise Markdown study notes..."
+              className="min-h-0 flex-1 resize-none rounded-[6px] border border-[#aab7b8] p-3.5 font-mono text-sm leading-relaxed text-[#16191f] focus:border-[#0972d3] focus:outline-none"
             />
           )}
         </div>
-
-        <div className="flex flex-wrap items-center gap-4 pt-2">
-          <button
-            type="submit"
-            className="bg-[#181816] px-5 py-2.5 text-sm font-medium text-[#fafaf7] transition-colors hover:bg-[#363632]"
-          >
-            Submit for Review
-          </button>
-          {feedback && <p className="text-xs text-[#5c5c56]">{feedback}</p>}
-        </div>
-      </form>
-    </div>
+      </div>
+    </form>
   );
 }

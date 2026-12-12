@@ -1,3 +1,4 @@
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 import type { PublicSection } from '../types/aws';
 
 interface PublicHeaderProps {
@@ -6,58 +7,66 @@ interface PublicHeaderProps {
 }
 
 const NAV_ITEMS: { id: PublicSection; label: string }[] = [
+  { id: 'overview', label: 'Exam Overview' },
   { id: 'track', label: 'Study Track' },
-  { id: 'reviewers', label: 'Reviewers' },
   { id: 'exam', label: 'Practice Exam' },
 ];
 
-// Minimal public navigation bar with no admin switcher or debug status badges.
+// AWS Console Squid Ink top bar with gliding orange active underline.
 export function PublicHeader({ activeSection, onSelectSection }: PublicHeaderProps) {
+  const { containerRef, registerItem, rect } = useSlidingIndicator(activeSection);
+
   return (
-    <header className="border-b border-[#e4e4de] bg-[#fafaf7]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <header className="h-14 shrink-0 border-b border-[#161e2d] bg-[#232f3e] text-white">
+      <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
         <button
           type="button"
-          onClick={() => onSelectSection('track')}
-          className="flex items-baseline gap-3 text-left"
+          onClick={() => onSelectSection('overview')}
+          className="text-left text-base font-bold tracking-tight text-white transition-transform duration-150 active:scale-[0.97] sm:text-lg"
         >
-          <span className="border border-[#181816] px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-wider text-[#181816]">
-            AWS
-          </span>
-          <span className="font-serif text-xl font-semibold tracking-tight text-[#181816]">
-            CLF-C02 Hub
-          </span>
+          CLF-C02 Hub
         </button>
 
-        <nav className="flex items-center gap-6" aria-label="Study hub sections">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onSelectSection(item.id)}
-                className={`border-b-2 pb-1 text-sm transition-colors ${
-                  isActive
-                    ? 'border-[#c2570b] font-medium text-[#181816]'
-                    : 'border-transparent text-[#5c5c56] hover:text-[#181816]'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
+        <nav className="flex h-full items-center gap-4 sm:gap-7" aria-label="Primary navigation">
+          <div ref={containerRef} className="relative flex h-full items-center gap-4 sm:gap-7">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  ref={registerItem(item.id)}
+                  type="button"
+                  onClick={() => onSelectSection(item.id)}
+                  className={`flex h-full items-center text-sm font-medium transition-colors duration-150 active:scale-[0.97] sm:text-[15px] ${
+                    isActive ? 'text-white' : 'text-[#d1d5db] hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+
+            <span
+              aria-hidden="true"
+              style={{
+                transform: `translateX(${rect.left}px)`,
+                width: `${rect.width}px`,
+                opacity: rect.visible ? 1 : 0,
+              }}
+              className="pointer-events-none absolute bottom-0 left-0 h-[3px] bg-[#ff9900] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
+          </div>
 
           <button
             type="button"
             onClick={() => onSelectSection('submit')}
-            className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
+            className={`rounded-[20px] border px-4 py-1.5 text-sm font-semibold transition-all duration-150 active:scale-[0.96] ${
               activeSection === 'submit'
-                ? 'border-[#181816] bg-[#181816] text-[#fafaf7]'
-                : 'border-[#cfcfc7] bg-white text-[#181816] hover:border-[#181816]'
+                ? 'border-[#ff9900] bg-[#ff9900] text-[#16191f]'
+                : 'border-[#7d8998] bg-transparent text-white hover:border-white'
             }`}
           >
-            + Submit Note
+            Submit note
           </button>
         </nav>
       </div>
