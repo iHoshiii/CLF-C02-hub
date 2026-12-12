@@ -22,10 +22,10 @@ export function PublicHeader({ activeSection, onSelectSection }: PublicHeaderPro
           className="flex items-baseline gap-3 text-left"
         >
           <span className="border border-[#181816] px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-wider text-[#181816]">
-            CLF-C02
+            AWS
           </span>
           <span className="font-serif text-xl font-semibold tracking-tight text-[#181816]">
-            Cloud Practitioner Ledger
+            CLF-C02 Hub
           </span>
         </button>
 

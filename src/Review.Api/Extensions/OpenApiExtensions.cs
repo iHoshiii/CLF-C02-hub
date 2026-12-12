@@ -16,7 +16,7 @@ public static class OpenApiExtensions
             app.MapOpenApi();
             app.UseSwaggerUI(options =>
             {
-                options.SwaggerEndpoint("/openapi/v1.json", "AWS Review Hub API v1");
+                options.SwaggerEndpoint("/openapi/v1.json", "CLF-C02 Hub API v1");
                 options.RoutePrefix = "swagger";
             });
         }

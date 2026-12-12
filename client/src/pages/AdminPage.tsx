@@ -47,11 +47,11 @@ export function AdminPage() {
               ADMIN
             </span>
             <Link to="/" className="font-mono text-xs text-[#5c5c56] underline underline-offset-4 hover:text-[#181816]">
-              Back to study hub
+              Back to CLF-C02 Hub
             </Link>
           </div>
 
-          <h1 className="mt-6 font-serif text-2xl font-semibold tracking-tight">Editorial Console Sign In</h1>
+          <h1 className="mt-6 font-serif text-2xl font-semibold tracking-tight">CLF-C02 Hub Admin</h1>
           <p className="mt-1 text-xs text-[#5c5c56]">Authenticate via POST /api/admin/login to manage content.</p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4 border border-[#e4e4de] bg-white p-6">
@@ -98,7 +98,7 @@ export function AdminPage() {
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
           <div className="flex items-baseline gap-3">
             <span className="border border-[#181816] px-1.5 py-0.5 font-mono text-[11px] tracking-wider">ADMIN</span>
-            <span className="font-serif text-lg font-semibold">Content Management Console</span>
+            <span className="font-serif text-lg font-semibold">CLF-C02 Hub Console</span>
           </div>
           <div className="flex items-center gap-4 text-xs">
             <Link to="/" className="text-[#5c5c56] hover:text-[#181816]">
