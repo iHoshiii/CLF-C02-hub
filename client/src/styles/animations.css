@@ -1,0 +1,124 @@
+@keyframes awsPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes awsEnterLtr {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes awsEnterRtl {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes awsEnterTtb {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes awsEnterBtt {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes awsBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.aws-panel-enter {
+  animation: awsPanelEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aws-enter-ltr {
+  animation: awsEnterLtr 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aws-enter-rtl {
+  animation: awsEnterRtl 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aws-enter-ttb {
+  animation: awsEnterTtb 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aws-enter-btt {
+  animation: awsEnterBtt 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aws-bar-grow {
+  transform-origin: left center;
+  animation: awsBarGrow 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aws-stagger > * {
+  animation: awsPanelEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aws-stagger > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.aws-stagger > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.aws-stagger > *:nth-child(4) {
+  animation-delay: 120ms;
+}
+
+.aws-stagger > *:nth-child(5) {
+  animation-delay: 160ms;
+}
+
+.aws-stagger > *:nth-child(6) {
+  animation-delay: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aws-panel-enter,
+  .aws-enter-ltr,
+  .aws-enter-rtl,
+  .aws-enter-ttb,
+  .aws-enter-btt,
+  .aws-bar-grow,
+  .aws-stagger > * {
+    animation: none;
+  }
+}
