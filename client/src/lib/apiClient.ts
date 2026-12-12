@@ -2,10 +2,10 @@
 const rawBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
 const apiBaseUrl = rawBaseUrl.replace(/\/+$/, '');
 
-export interface HealthResponse {
-  status: string;
-  environment: string;
-  timestampUtc: string;
+export interface AdminLoginResponse {
+  accessToken: string;
+  tokenType: string;
+  expiresAtUtc: string;
 }
 
 export function buildApiUrl(path: string): string {
@@ -13,10 +13,20 @@ export function buildApiUrl(path: string): string {
   return `${apiBaseUrl}${normalizedPath}`;
 }
 
-export async function fetchApiHealth(signal?: AbortSignal): Promise<HealthResponse> {
-  const response = await fetch(buildApiUrl('/api/health'), { signal });
-  if (!response.ok) {
-    throw new Error(`Health check failed with status ${response.status}`);
+export async function loginAdmin(email: string, password: string): Promise<AdminLoginResponse> {
+  const response = await fetch(buildApiUrl('/api/admin/login'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+
+  if (response.status === 401) {
+    throw new Error('Invalid email or password.');
   }
-  return (await response.json()) as HealthResponse;
+
+  if (!response.ok) {
+    throw new Error(`Sign-in failed (${response.status}). Check database and AdminSeed setup.`);
+  }
+
+  return (await response.json()) as AdminLoginResponse;
 }

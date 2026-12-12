@@ -5,11 +5,11 @@ interface MarkdownPreviewProps {
   content: string;
 }
 
-// Renders GitHub-flavored Markdown notes safely for the Reviewer Library.
+// Renders GitHub-flavored Markdown notes using editorial document typography.
 export function MarkdownPreview({ content }: MarkdownPreviewProps) {
   return (
-    <div className="markdown-body text-sm leading-relaxed">
+    <article className="markdown-body max-w-[68ch] text-[15px]">
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
-    </div>
+    </article>
   );
 }
