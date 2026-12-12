@@ -4,7 +4,7 @@
   "[csharp]": {
     "editor.defaultFormatter": "ms-dotnettools.csharp"
   },
-  "dotnet.defaultSolution": "AwsReview.sln",
+  "dotnet.defaultSolution": "Review.sln",
   "typescript.tsdk": "client/node_modules/typescript/lib",
   "files.exclude": {
     "**/bin": true,

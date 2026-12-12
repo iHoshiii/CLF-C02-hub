@@ -14,9 +14,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "11.0.x"
-      - run: dotnet restore AwsReview.sln
-      - run: dotnet build AwsReview.sln --configuration Release --no-restore
-      - run: dotnet test AwsReview.sln --configuration Release --no-build
+      - run: dotnet restore Review.sln
+      - run: dotnet build Review.sln --configuration Release --no-restore
+      - run: dotnet test Review.sln --configuration Release --no-build
 
   frontend:
     runs-on: ubuntu-latest
