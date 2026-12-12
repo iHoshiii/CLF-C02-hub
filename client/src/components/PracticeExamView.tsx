@@ -1,10 +1,15 @@
 import { useState } from 'react';
-import { CLF_C02_DOMAINS, type AwsDomain } from '../types/aws';
+import { CLF_C02_DOMAINS } from '../data/clfC02Domains';
+import type { AwsDomain, PublicSection } from '../types/aws';
+
+interface PracticeExamViewProps {
+  onSelectSection: (section: PublicSection) => void;
+}
 
 const QUESTION_COUNTS = [10, 20, 40, 65];
 
-// Practice Exam Generator setup panel ready to call POST /api/exams/generate in Step 2.
-export function PracticeExamView() {
+// Cloudscape Practice Exam setup container ready for Step 2 exam generation wiring.
+export function PracticeExamView({ onSelectSection }: PracticeExamViewProps) {
   const [selectedDomains, setSelectedDomains] = useState<AwsDomain[]>([
     'CloudConcepts',
     'Security',
@@ -20,79 +25,101 @@ export function PracticeExamView() {
     );
   };
 
-  const handleStart = () => {
+  const handleGenerate = () => {
     if (selectedDomains.length === 0) {
-      setNotice('Select at least one exam domain first.');
+      setNotice('Select at least one domain first.');
       return;
     }
     setNotice(
-      `Ready to request ${count} questions across ${selectedDomains.length} domain(s) once POST /api/exams/generate is wired.`
+      `Ready for ${count} questions across ${selectedDomains.length} domain(s). Unlocks after reviewers and questions are published.`
     );
   };
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h2 className="font-serif text-2xl font-semibold text-[#181816]">Practice Exam Generator</h2>
-        <p className="mt-1 text-sm text-[#5c5c56]">
-          Select one or more CLF-C02 domains and question count for an instant scored drill.
-        </p>
-      </div>
+    <div className="grid h-full min-h-0 gap-4 overflow-hidden lg:grid-cols-12 2xl:gap-5">
+      <div className="flex min-h-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-7">
+        <div>
+          <div className="border-b border-[#e9ebed] bg-[#fafafa] px-6 py-3.5 2xl:px-7 2xl:py-4">
+            <h1 className="text-xl font-bold text-[#16191f] 2xl:text-2xl">Practice Exam Generator</h1>
+            <p className="mt-0.5 text-xs text-[#5f6b7a] 2xl:text-sm">Select target domains and question count</p>
+          </div>
 
-      <div className="border border-[#e4e4de] bg-white p-6">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-[#767670]">1. Domains</p>
-        <div className="mt-3 divide-y divide-[#ecece7] border border-[#e4e4de]">
-          {CLF_C02_DOMAINS.map((domain) => {
-            const checked = selectedDomains.includes(domain.id);
-            return (
-              <label
-                key={domain.id}
-                className="flex cursor-pointer items-center justify-between px-4 py-3 hover:bg-[#fafaf7]"
-              >
-                <span className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => toggleDomain(domain.id)}
-                    className="h-4 w-4 accent-[#181816]"
-                  />
-                  <span className="text-sm font-medium text-[#181816]">{domain.label}</span>
-                </span>
-                <span className="font-mono text-xs text-[#767670]">{domain.weight}%</span>
-              </label>
-            );
-          })}
+          <div className="px-6 pt-4 2xl:px-7 2xl:pt-5">
+            <div className="divide-y divide-[#e9ebed] rounded-[6px] border border-[#d5dbdb]">
+              {CLF_C02_DOMAINS.map((domain) => (
+                <label
+                  key={domain.id}
+                  className="flex cursor-pointer items-center justify-between px-4 py-2.5 hover:bg-[#fafafa] 2xl:py-3"
+                >
+                  <span className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={selectedDomains.includes(domain.id)}
+                      onChange={() => toggleDomain(domain.id)}
+                      className="h-4 w-4 accent-[#0972d3]"
+                    />
+                    <span className="text-[15px] font-medium text-[#16191f]">{domain.label}</span>
+                  </span>
+                  <span className="text-xs font-semibold text-[#5f6b7a]">{domain.weight}%</span>
+                </label>
+              ))}
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <span className="mr-2 text-sm font-semibold text-[#414d5c]">Question count</span>
+              {QUESTION_COUNTS.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setCount(option)}
+                  className={`rounded-[6px] border px-4 py-1.5 text-sm font-semibold transition-all duration-150 active:scale-[0.96] ${
+                    count === option
+                      ? 'border-[#0972d3] bg-[#0972d3] text-white'
+                      : 'border-[#d5dbdb] bg-white text-[#16191f] hover:border-[#0972d3]'
+                  }`}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <p className="mt-6 font-mono text-[11px] uppercase tracking-wider text-[#767670]">2. Question Count</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {QUESTION_COUNTS.map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => setCount(option)}
-              className={`border px-4 py-2 font-mono text-xs transition-colors ${
-                count === option
-                  ? 'border-[#181816] bg-[#181816] text-[#fafaf7]'
-                  : 'border-[#d4d4cc] bg-white text-[#181816] hover:border-[#181816]'
-              }`}
-            >
-              {option} questions
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[#ecece7] pt-5">
+        <div className="flex shrink-0 flex-wrap items-center gap-4 border-t border-[#e9ebed] bg-[#fafafa] px-6 py-3.5 2xl:px-7 2xl:py-4">
           <button
             type="button"
-            onClick={handleStart}
-            className="bg-[#c2570b] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#a34707]"
+            onClick={handleGenerate}
+            className="rounded-[20px] bg-[#ec7211] px-5 py-2 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#d9610b] active:scale-[0.97]"
           >
-            Generate Practice Exam
+            Generate practice exam
           </button>
-          {notice && <p className="text-xs text-[#5c5c56]">{notice}</p>}
+          {notice && <p className="aws-panel-enter text-sm text-[#414d5c]">{notice}</p>}
         </div>
       </div>
+
+      <aside className="flex flex-col justify-between overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-5">
+        <div>
+          <div className="border-b border-[#e9ebed] bg-[#fafafa] px-6 py-4">
+            <h2 className="text-base font-bold text-[#16191f]">Practice exams unlock after reviewers</h2>
+          </div>
+          <div className="p-6">
+            <p className="text-sm leading-relaxed text-[#414d5c]">
+              After you add reviewers to Study Track, linked questions imported via Admin will power this
+              generator (POST /api/exams/generate) with instant scoring, per-domain breakdown, and explanations.
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-[#e9ebed] bg-[#fafafa] px-6 py-4">
+          <button
+            type="button"
+            onClick={() => onSelectSection('track')}
+            className="w-full rounded-[20px] border border-[#0972d3] bg-white px-4 py-2 text-sm font-semibold text-[#0972d3] transition-all duration-150 hover:bg-[#f2f8fd] active:scale-[0.98]"
+          >
+            Go to study track
+          </button>
+        </div>
+      </aside>
     </div>
   );
 }

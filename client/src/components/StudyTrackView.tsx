@@ -1,115 +1,118 @@
-import type { AwsDomain, TrackStatus } from '../types/aws';
-
-interface TrackEntry {
-  order: number;
-  title: string;
-  domain: AwsDomain;
-  status: TrackStatus;
-  scope: string;
-}
+import { CLF_C02_DOMAINS } from '../data/clfC02Domains';
+import type { AwsDomain, PublicSection } from '../types/aws';
 
 interface StudyTrackViewProps {
-  selectedDomain: AwsDomain | 'All';
-  onOpenReviewers: () => void;
+  selectedDomain: AwsDomain;
+  domainEnterClass: string;
+  onSelectDomain: (domain: AwsDomain) => void;
+  onSelectSection: (section: PublicSection) => void;
 }
 
-const SAMPLE_TRACK: TrackEntry[] = [
-  {
-    order: 1,
-    title: 'Cloud Value Proposition & Six Advantages',
-    domain: 'CloudConcepts',
-    status: 'Completed',
-    scope: 'CapEx vs OpEx, agility, elasticity, global reach',
-  },
-  {
-    order: 2,
-    title: 'AWS Well-Architected Framework (6 Pillars)',
-    domain: 'CloudConcepts',
-    status: 'InProgress',
-    scope: 'Operational excellence, security, reliability, cost, sustainability',
-  },
-  {
-    order: 3,
-    title: 'Shared Responsibility Model & IAM Fundamentals',
-    domain: 'Security',
-    status: 'Planned',
-    scope: 'Users, roles, policies, MFA, root account hardening',
-  },
-  {
-    order: 4,
-    title: 'Core Compute, Storage & Global Infrastructure',
-    domain: 'Technology',
-    status: 'Planned',
-    scope: 'Regions, AZs, Edge Locations, EC2, Lambda, S3 classes',
-  },
-  {
-    order: 5,
-    title: 'AWS Pricing Models, Budgets & Support Plans',
-    domain: 'Billing',
-    status: 'Planned',
-    scope: 'On-Demand, Savings Plans, Reserved, Spot, Trusted Advisor',
-  },
-];
-
-const STATUS_STYLE: Record<TrackStatus, { tag: string; className: string }> = {
-  Completed: { tag: 'DONE', className: 'border-[#1f6e43]/30 text-[#1f6e43]' },
-  InProgress: { tag: 'ACTIVE', className: 'border-[#c2570b]/40 text-[#c2570b]' },
-  Planned: { tag: 'PLANNED', className: 'border-[#d4d4cc] text-[#767670]' },
-};
-
-// Editorial ledger table for the Official CLF-C02 Study Track.
-export function StudyTrackView({ selectedDomain, onOpenReviewers }: StudyTrackViewProps) {
-  const entries =
-    selectedDomain === 'All'
-      ? SAMPLE_TRACK
-      : SAMPLE_TRACK.filter((entry) => entry.domain === selectedDomain);
+// Cloudscape side-nav + detail container layout with top-to-bottom / bottom-to-top transitions.
+export function StudyTrackView({
+  selectedDomain,
+  domainEnterClass,
+  onSelectDomain,
+  onSelectSection,
+}: StudyTrackViewProps) {
+  const activeDomain = CLF_C02_DOMAINS.find((d) => d.id === selectedDomain) ?? CLF_C02_DOMAINS[0];
 
   return (
-    <div>
-      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
+    <div className="grid h-full min-h-0 gap-4 overflow-hidden lg:grid-cols-12 2xl:gap-5">
+      <nav
+        aria-label="Study track domains"
+        className="flex min-h-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-4"
+      >
         <div>
-          <h2 className="font-serif text-2xl font-semibold text-[#181816]">Official Study Track</h2>
-          <p className="mt-1 text-sm text-[#5c5c56]">
-            Ordered CLF-C02 milestones published from the admin curriculum.
-          </p>
+          <div className="border-b border-[#e9ebed] bg-[#fafafa] px-5 py-3 text-sm font-bold text-[#16191f]">
+            Exam domains
+          </div>
+          <div className="divide-y divide-[#e9ebed]">
+            {CLF_C02_DOMAINS.map((domain) => {
+              const active = domain.id === activeDomain.id;
+              return (
+                <button
+                  key={domain.id}
+                  type="button"
+                  onClick={() => onSelectDomain(domain.id)}
+                  className={`flex w-full items-center justify-between px-5 py-3 text-left transition-all duration-150 active:scale-[0.99] 2xl:py-4 ${
+                    active
+                      ? 'bg-[#f2f8fd] text-[#0972d3]'
+                      : 'text-[#414d5c] hover:bg-[#fafafa] hover:pl-6 hover:text-[#16191f]'
+                  }`}
+                >
+                  <div>
+                    <p className="text-xs font-medium text-[#5f6b7a]">{domain.code}</p>
+                    <p className="text-[15px] font-semibold">{domain.label}</p>
+                  </div>
+                  <span className="rounded-[4px] bg-[#f2f3f3] px-2.5 py-0.5 text-xs font-semibold text-[#16191f]">
+                    {domain.weight}%
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <span className="font-mono text-xs text-[#767670]">
-          {entries.length} {entries.length === 1 ? 'module' : 'modules'} shown
-        </span>
-      </div>
 
-      <div className="border border-[#e4e4de] bg-white">
-        <div className="grid grid-cols-12 border-b border-[#e4e4de] bg-[#f5f5f0] px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-[#767670]">
-          <span className="col-span-2 sm:col-span-1">#</span>
-          <span className="col-span-7 sm:col-span-8">Topic</span>
-          <span className="col-span-3 text-right">Status</span>
+        <div className="border-t border-[#e9ebed] bg-[#fafafa] px-5 py-3.5 text-xs font-medium text-[#5f6b7a]">
+          Published reviewers: 0
         </div>
+      </nav>
 
-        {entries.map((entry) => {
-          const style = STATUS_STYLE[entry.status];
-          return (
-            <button
-              key={entry.order}
-              type="button"
-              onClick={onOpenReviewers}
-              className="grid w-full grid-cols-12 items-start border-b border-[#ecece7] px-4 py-4 text-left transition-colors last:border-b-0 hover:bg-[#fafaf7]"
-            >
-              <span className="col-span-2 pt-0.5 font-mono text-xs text-[#85857d] sm:col-span-1">
-                {String(entry.order).padStart(2, '0')}
-              </span>
-              <div className="col-span-7 pr-3 sm:col-span-8">
-                <p className="font-serif text-base font-medium text-[#181816]">{entry.title}</p>
-                <p className="mt-0.5 text-xs text-[#696962]">{entry.scope}</p>
-              </div>
-              <div className="col-span-3 flex justify-end pt-0.5">
-                <span className={`border px-2 py-0.5 font-mono text-[10px] tracking-wider ${style.className}`}>
-                  {style.tag}
+      <section
+        key={activeDomain.id}
+        className={`${domainEnterClass} flex min-h-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-8`}
+      >
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e9ebed] bg-[#fafafa] px-6 py-3.5 2xl:px-7 2xl:py-4">
+            <div>
+              <h1 className="text-xl font-bold text-[#16191f] 2xl:text-2xl">{activeDomain.label}</h1>
+              <p className="mt-0.5 text-xs text-[#5f6b7a] 2xl:text-sm">
+                {activeDomain.code} ({activeDomain.weight}% of scored exam)
+              </p>
+            </div>
+            <span className="rounded-[4px] border border-[#d5dbdb] bg-white px-3 py-1 text-xs font-semibold text-[#5f6b7a]">
+              0 notes
+            </span>
+          </div>
+
+          <div className="px-6 pt-4 2xl:px-7 2xl:pt-5">
+            <p className="text-sm leading-relaxed text-[#414d5c] 2xl:text-base">{activeDomain.summary}</p>
+
+            <div className="mt-3.5 flex flex-wrap gap-2">
+              {activeDomain.examples.map((topic) => (
+                <span
+                  key={topic}
+                  className="rounded-[4px] border border-[#d5dbdb] bg-[#fafafa] px-2.5 py-1 text-xs font-medium text-[#16191f]"
+                >
+                  {topic}
                 </span>
-              </div>
-            </button>
-          );
-        })}
-      </div>
+              ))}
+            </div>
+
+            <div className="mt-5 rounded-[6px] border border-[#e9ebed] bg-[#fafafa] p-5">
+              <p className="text-sm font-bold text-[#16191f] 2xl:text-base">
+                No reviewers added for {activeDomain.label} yet
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[#5f6b7a] 2xl:text-sm">
+                Once you begin reviewing and add Markdown notes for this domain, they will list here in order
+                with Planned, InProgress, and Completed statuses.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center justify-between border-t border-[#e9ebed] bg-[#fafafa] px-6 py-3.5 text-sm 2xl:px-7 2xl:py-4">
+          <span className="text-xs text-[#5f6b7a]">Official track and approved community notes</span>
+          <button
+            type="button"
+            onClick={() => onSelectSection('submit')}
+            className="font-semibold text-[#0972d3] hover:underline"
+          >
+            Contribute a community note
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
