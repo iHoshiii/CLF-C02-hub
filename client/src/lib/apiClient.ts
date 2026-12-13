@@ -13,20 +13,52 @@ export function buildApiUrl(path: string): string {
   return `${apiBaseUrl}${normalizedPath}`;
 }
 
-export async function loginAdmin(email: string, password: string): Promise<AdminLoginResponse> {
-  const response = await fetch(buildApiUrl('/api/admin/login'), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
+export async function apiRequest<T>(
+  path: string,
+  options: RequestInit = {},
+  token?: string
+): Promise<T> {
+  const headers = new Headers(options.headers);
+  if (options.body && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+
+  const response = await fetch(buildApiUrl(path), { ...options, headers });
+
+  if (response.status === 429) {
+    throw new Error('Too many requests. Please wait a few minutes before submitting again.');
+  }
 
   if (response.status === 401) {
-    throw new Error('Invalid email or password.');
+    throw new Error('Unauthorized. Please sign in again.');
   }
 
   if (!response.ok) {
-    throw new Error(`Sign-in failed (${response.status}). Check database and AdminSeed setup.`);
+    let message = `Request failed (${response.status}).`;
+    try {
+      const data = (await response.json()) as { error?: string };
+      if (data.error) {
+        message = data.error;
+      }
+    } catch {
+      // Fallback to status message when response has no JSON body.
+    }
+    throw new Error(message);
   }
 
-  return (await response.json()) as AdminLoginResponse;
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  return (await response.json()) as T;
+}
+
+export async function loginAdmin(email: string, password: string): Promise<AdminLoginResponse> {
+  return apiRequest<AdminLoginResponse>('/api/admin/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
 }
