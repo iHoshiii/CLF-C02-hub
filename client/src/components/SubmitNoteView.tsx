@@ -3,7 +3,7 @@ import { CLF_C02_DOMAINS } from '../data/clfC02Domains';
 import type { AwsDomain } from '../types/aws';
 import { MarkdownPreview } from './MarkdownPreview';
 
-// Cloudscape two-column community submission form prepared for Step 2 API wiring.
+// Pure Cloudscape Visual Refresh two-column community submission form.
 export function SubmitNoteView() {
   const [title, setTitle] = useState('');
   const [domain, setDomain] = useState<AwsDomain>('CloudConcepts');
@@ -20,15 +20,15 @@ export function SubmitNoteView() {
 
   return (
     <form onSubmit={handleSubmit} className="grid h-full min-h-0 gap-4 overflow-hidden lg:grid-cols-12 2xl:gap-5">
-      <div className="flex min-h-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-5">
+      <div className="aws-card flex min-h-0 flex-col justify-between overflow-hidden lg:col-span-5">
         <div>
-          <div className="border-b border-[#e9ebed] bg-[#fafafa] px-5 py-3 2xl:px-6 2xl:py-4">
-            <h1 className="text-base font-bold text-[#16191f] 2xl:text-lg">Submit reviewer note</h1>
+          <div className="aws-card-header px-5 py-3.5 2xl:px-6 2xl:py-4">
+            <h1 className="text-base font-bold text-[#0f141a] 2xl:text-lg">Submit reviewer note</h1>
             <p className="mt-0.5 text-xs text-[#5f6b7a]">Reviewed by admin before publishing</p>
           </div>
 
           <div className="space-y-2.5 p-5 2xl:space-y-3.5 2xl:p-6">
-            <label className="block text-xs font-semibold text-[#16191f]">
+            <label className="block text-xs font-bold text-[#0f141a]">
               Title
               <input
                 type="text"
@@ -36,16 +36,16 @@ export function SubmitNoteView() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Amazon S3 Storage Classes"
-                className="mt-1 w-full rounded-[6px] border border-[#aab7b8] px-3 py-2 text-sm font-normal text-[#16191f] focus:border-[#0972d3] focus:outline-none"
+                className="aws-input mt-1 w-full px-3 py-1.5 text-sm font-normal"
               />
             </label>
 
-            <label className="block text-xs font-semibold text-[#16191f]">
+            <label className="block text-xs font-bold text-[#0f141a]">
               AWS domain
               <select
                 value={domain}
                 onChange={(e) => setDomain(e.target.value as AwsDomain)}
-                className="mt-1 w-full rounded-[6px] border border-[#aab7b8] bg-white px-3 py-2 text-sm font-normal text-[#16191f] focus:border-[#0972d3] focus:outline-none"
+                className="aws-input mt-1 w-full px-3 py-1.5 text-sm font-normal"
               >
                 {CLF_C02_DOMAINS.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -55,7 +55,7 @@ export function SubmitNoteView() {
               </select>
             </label>
 
-            <label className="block text-xs font-semibold text-[#16191f]">
+            <label className="block text-xs font-bold text-[#0f141a]">
               Contributor name
               <input
                 type="text"
@@ -63,49 +63,46 @@ export function SubmitNoteView() {
                 value={contributor}
                 onChange={(e) => setContributor(e.target.value)}
                 placeholder="Your name or handle"
-                className="mt-1 w-full rounded-[6px] border border-[#aab7b8] px-3 py-2 text-sm font-normal text-[#16191f] focus:border-[#0972d3] focus:outline-none"
+                className="aws-input mt-1 w-full px-3 py-1.5 text-sm font-normal"
               />
             </label>
 
-            <label className="block text-xs font-semibold text-[#16191f]">
+            <label className="block text-xs font-bold text-[#0f141a]">
               Source URL (optional)
               <input
                 type="url"
                 value={sourceUrl}
                 onChange={(e) => setSourceUrl(e.target.value)}
                 placeholder="https://docs.aws.amazon.com/..."
-                className="mt-1 w-full rounded-[6px] border border-[#aab7b8] px-3 py-2 text-sm font-normal text-[#16191f] focus:border-[#0972d3] focus:outline-none"
+                className="aws-input mt-1 w-full px-3 py-1.5 text-sm font-normal"
               />
             </label>
           </div>
         </div>
 
-        <div className="space-y-2 border-t border-[#e9ebed] bg-[#fafafa] px-6 py-4">
-          <button
-            type="submit"
-            className="w-full rounded-[20px] bg-[#ec7211] px-4 py-2 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#d9610b] active:scale-[0.98]"
-          >
+        <div className="aws-card-footer space-y-2 px-5 py-3.5 2xl:px-6 2xl:py-4">
+          <button type="submit" className="aws-btn-primary w-full px-4 py-2 text-xs 2xl:text-sm">
             Submit for review
           </button>
           {feedback && <p className="aws-panel-enter text-xs text-[#414d5c]">{feedback}</p>}
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-col overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-7">
-        <div className="flex shrink-0 items-center justify-between border-b border-[#e9ebed] bg-[#fafafa] px-6 py-4">
-          <span className="text-sm font-bold text-[#16191f]">Markdown content</span>
+      <div className="aws-card flex min-h-0 flex-col overflow-hidden lg:col-span-7">
+        <div className="aws-card-header flex shrink-0 items-center justify-between px-6 py-3.5 2xl:py-4">
+          <span className="text-sm font-bold text-[#0f141a]">Markdown content</span>
           <button
             type="button"
             onClick={() => setPreviewMode((prev) => !prev)}
-            className="text-sm font-semibold text-[#0972d3] hover:underline"
+            className="text-sm font-bold text-[#006ce0] hover:text-[#0057b7] hover:underline"
           >
             {previewMode ? 'Edit markdown' : 'Preview'}
           </button>
         </div>
 
-        <div className="flex min-h-0 flex-1 p-6">
+        <div className="flex min-h-0 flex-1 p-5 2xl:p-6">
           {previewMode ? (
-            <div className="min-h-0 flex-1 overflow-hidden rounded-[6px] border border-[#e9ebed] bg-[#fafafa] p-4">
+            <div className="min-h-0 flex-1 overflow-hidden rounded-[8px] border border-[#e9ebed] bg-[#f8f9fa] p-4">
               <MarkdownPreview content={markdown || '*Nothing to preview yet.*'} />
             </div>
           ) : (
@@ -114,7 +111,7 @@ export function SubmitNoteView() {
               value={markdown}
               onChange={(e) => setMarkdown(e.target.value)}
               placeholder="Write concise Markdown study notes..."
-              className="min-h-0 flex-1 resize-none rounded-[6px] border border-[#aab7b8] p-3.5 font-mono text-sm leading-relaxed text-[#16191f] focus:border-[#0972d3] focus:outline-none"
+              className="aws-input min-h-0 flex-1 resize-none p-3.5 font-mono text-sm leading-relaxed"
             />
           )}
         </div>

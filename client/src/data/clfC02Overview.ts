@@ -22,8 +22,8 @@ export const ABOUT_HIGHLIGHTS = [
     body: 'Students, career switchers, developers new to cloud, IT support staff, and non-technical roles with up to 6 months of AWS exposure.',
   },
   {
-    title: 'Recommended study approach',
-    body: 'Build notes across all 4 domains in Study Track, spend roughly two-thirds of your effort on Security and Core Services, then take timed drills.',
+    title: 'Next step after CLF-C02',
+    body: 'Most candidates progress to Associate-level paths like Solutions Architect (SAA-C03), Developer (DVA-C02), or Data Engineer (DEA-C01).',
   },
 ];
 
@@ -31,9 +31,14 @@ export const EXAM_DAY_NOTES = [
   'No prerequisites required, suitable for candidates with up to 6 months of cloud exposure.',
   'Delivered online via Pearson VUE proctoring or in person at an authorized test center.',
   'Passing earns a digital badge valid for 3 years plus a 50% discount voucher for your next AWS exam.',
+  'A 14-day waiting period applies before retaking the exam if you do not pass.',
 ];
 
 export const OFFICIAL_RESOURCES = [
+  {
+    label: 'AWS CLF-C02 Exam Guide (PDF)',
+    url: 'https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf',
+  },
   {
     label: 'AWS CLF-C02 Certification Page',
     url: 'https://aws.amazon.com/certification/certified-cloud-practitioner/',

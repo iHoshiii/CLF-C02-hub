@@ -9,7 +9,7 @@ import { SubmitNoteView } from '../components/SubmitNoteView';
 const SECTION_ORDER: readonly PublicSection[] = ['overview', 'track', 'exam', 'submit'];
 const DOMAIN_ORDER: readonly AwsDomain[] = ['CloudConcepts', 'Security', 'Technology', 'Billing'];
 
-// Viewport-locked AWS Cloudscape shell ("/") with directional horizontal and vertical transitions.
+// Viewport-locked pure AWS Cloudscape Visual Refresh shell with directional transitions.
 export function StudyHubPage() {
   const section = useDirectionalState(SECTION_ORDER, 'overview', 'horizontal');
   const domain = useDirectionalState(DOMAIN_ORDER, 'CloudConcepts', 'vertical');
@@ -20,7 +20,7 @@ export function StudyHubPage() {
   };
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f2f3f3] text-[#16191f]">
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f6f6f7] text-[#0f141a]">
       <PublicHeader activeSection={section.value} onSelectSection={section.setValue} />
 
       <main className="mx-auto min-h-0 w-full max-w-[1400px] flex-1 overflow-y-auto px-4 py-3 sm:px-8 lg:overflow-hidden 2xl:py-5">

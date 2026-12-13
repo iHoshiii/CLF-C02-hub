@@ -8,7 +8,7 @@ interface StudyTrackViewProps {
   onSelectSection: (section: PublicSection) => void;
 }
 
-// Cloudscape side-nav + detail container layout with top-to-bottom / bottom-to-top transitions.
+// Pure Cloudscape Visual Refresh side-nav and detail container for the 4 CLF-C02 domains.
 export function StudyTrackView({
   selectedDomain,
   domainEnterClass,
@@ -21,12 +21,10 @@ export function StudyTrackView({
     <div className="grid h-full min-h-0 gap-4 overflow-hidden lg:grid-cols-12 2xl:gap-5">
       <nav
         aria-label="Study track domains"
-        className="flex min-h-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-4"
+        className="aws-card flex min-h-0 flex-col justify-between overflow-hidden lg:col-span-4"
       >
         <div>
-          <div className="border-b border-[#e9ebed] bg-[#fafafa] px-5 py-3 text-sm font-bold text-[#16191f]">
-            Exam domains
-          </div>
+          <div className="aws-card-header px-5 py-3.5 text-sm font-bold text-[#0f141a]">Exam domains</div>
           <div className="divide-y divide-[#e9ebed]">
             {CLF_C02_DOMAINS.map((domain) => {
               const active = domain.id === activeDomain.id;
@@ -37,15 +35,15 @@ export function StudyTrackView({
                   onClick={() => onSelectDomain(domain.id)}
                   className={`flex w-full items-center justify-between px-5 py-3 text-left transition-all duration-150 active:scale-[0.99] 2xl:py-4 ${
                     active
-                      ? 'bg-[#f2f8fd] text-[#0972d3]'
-                      : 'text-[#414d5c] hover:bg-[#fafafa] hover:pl-6 hover:text-[#16191f]'
+                      ? 'bg-[#f0fbff] text-[#006ce0]'
+                      : 'text-[#414d5c] hover:bg-[#f8f9fa] hover:pl-6 hover:text-[#0f141a]'
                   }`}
                 >
                   <div>
-                    <p className="text-xs font-medium text-[#5f6b7a]">{domain.code}</p>
-                    <p className="text-[15px] font-semibold">{domain.label}</p>
+                    <p className="text-xs font-semibold text-[#5f6b7a]">{domain.code}</p>
+                    <p className="text-sm font-bold 2xl:text-[15px]">{domain.label}</p>
                   </div>
-                  <span className="rounded-[4px] bg-[#f2f3f3] px-2.5 py-0.5 text-xs font-semibold text-[#16191f]">
+                  <span className="rounded-[8px] border border-[#d5dbdb] bg-[#f8f9fa] px-2.5 py-0.5 text-xs font-bold text-[#0f141a]">
                     {domain.weight}%
                   </span>
                 </button>
@@ -54,24 +52,24 @@ export function StudyTrackView({
           </div>
         </div>
 
-        <div className="border-t border-[#e9ebed] bg-[#fafafa] px-5 py-3.5 text-xs font-medium text-[#5f6b7a]">
+        <div className="aws-card-footer px-5 py-3 text-xs font-semibold text-[#5f6b7a]">
           Published reviewers: 0
         </div>
       </nav>
 
       <section
         key={activeDomain.id}
-        className={`${domainEnterClass} flex min-h-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[#e9ebed] bg-white shadow-[0_1px_2px_rgba(0,28,36,0.08)] lg:col-span-8`}
+        className={`${domainEnterClass} aws-card flex min-h-0 flex-col justify-between overflow-hidden lg:col-span-8`}
       >
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e9ebed] bg-[#fafafa] px-6 py-3.5 2xl:px-7 2xl:py-4">
+          <div className="aws-card-header flex flex-wrap items-center justify-between gap-2 px-6 py-4 2xl:px-7">
             <div>
-              <h1 className="text-xl font-bold text-[#16191f] 2xl:text-2xl">{activeDomain.label}</h1>
+              <h1 className="text-xl font-bold text-[#0f141a] 2xl:text-2xl">{activeDomain.label}</h1>
               <p className="mt-0.5 text-xs text-[#5f6b7a] 2xl:text-sm">
                 {activeDomain.code} ({activeDomain.weight}% of scored exam)
               </p>
             </div>
-            <span className="rounded-[4px] border border-[#d5dbdb] bg-white px-3 py-1 text-xs font-semibold text-[#5f6b7a]">
+            <span className="rounded-[8px] border border-[#d5dbdb] bg-[#f8f9fa] px-3 py-1 text-xs font-bold text-[#5f6b7a]">
               0 notes
             </span>
           </div>
@@ -83,15 +81,15 @@ export function StudyTrackView({
               {activeDomain.examples.map((topic) => (
                 <span
                   key={topic}
-                  className="rounded-[4px] border border-[#d5dbdb] bg-[#fafafa] px-2.5 py-1 text-xs font-medium text-[#16191f]"
+                  className="rounded-[8px] border border-[#d5dbdb] bg-[#f8f9fa] px-2.5 py-1 text-xs font-semibold text-[#414d5c]"
                 >
                   {topic}
                 </span>
               ))}
             </div>
 
-            <div className="mt-5 rounded-[6px] border border-[#e9ebed] bg-[#fafafa] p-5">
-              <p className="text-sm font-bold text-[#16191f] 2xl:text-base">
+            <div className="mt-5 rounded-[12px] border border-[#e9ebed] bg-[#f8f9fa] p-5">
+              <p className="text-sm font-bold text-[#0f141a] 2xl:text-base">
                 No reviewers added for {activeDomain.label} yet
               </p>
               <p className="mt-1 text-xs leading-relaxed text-[#5f6b7a] 2xl:text-sm">
@@ -102,12 +100,12 @@ export function StudyTrackView({
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center justify-between border-t border-[#e9ebed] bg-[#fafafa] px-6 py-3.5 text-sm 2xl:px-7 2xl:py-4">
+        <div className="aws-card-footer flex shrink-0 items-center justify-between px-6 py-3.5 text-sm 2xl:px-7 2xl:py-4">
           <span className="text-xs text-[#5f6b7a]">Official track and approved community notes</span>
           <button
             type="button"
             onClick={() => onSelectSection('submit')}
-            className="font-semibold text-[#0972d3] hover:underline"
+            className="text-xs font-bold text-[#006ce0] hover:text-[#0057b7] hover:underline 2xl:text-sm"
           >
             Contribute a community note
           </button>

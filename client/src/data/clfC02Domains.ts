@@ -1,6 +1,6 @@
 import type { DomainInfo } from '../types/aws';
 
-// Official AWS Certified Cloud Practitioner (CLF-C02) domain blueprint with AWS console chart colors.
+// Official CLF-C02 domain blueprint using AWS Cloudscape chart categorical colors.
 export const CLF_C02_DOMAINS: DomainInfo[] = [
   {
     id: 'CloudConcepts',
@@ -9,7 +9,7 @@ export const CLF_C02_DOMAINS: DomainInfo[] = [
     weight: 24,
     summary: 'Value of AWS Cloud, Well-Architected 6 pillars, Cloud Adoption Framework, and migration strategies.',
     examples: ['CapEx vs OpEx', 'Elasticity & Agility', 'Well-Architected Pillars', 'AWS DMS & Snowball'],
-    barClass: 'bg-[#232f3e]',
+    barClass: 'bg-[#0f1b2a]',
   },
   {
     id: 'Security',
@@ -27,7 +27,7 @@ export const CLF_C02_DOMAINS: DomainInfo[] = [
     weight: 34,
     summary: 'Global infrastructure, compute, networking, storage, managed databases, and core AI/ML services.',
     examples: ['Regions, AZs, Edge', 'EC2 & Lambda', 'S3, EBS, EFS', 'RDS, DynamoDB, VPC'],
-    barClass: 'bg-[#0972d3]',
+    barClass: 'bg-[#006ce0]',
   },
   {
     id: 'Billing',
