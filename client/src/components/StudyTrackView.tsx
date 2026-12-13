@@ -1,5 +1,11 @@
+import { useEffect, useState } from 'react';
 import { CLF_C02_DOMAINS } from '../data/clfC02Domains';
+import { fetchApprovedReviewers } from '../lib/publicApi';
+import type { ReviewerNote } from '../types/api';
 import type { AwsDomain, PublicSection } from '../types/aws';
+import { ReviewerListPane } from './ReviewerListPane';
+import { ReviewerReaderPane } from './ReviewerReaderPane';
+import { StudyTrackSidebar } from './StudyTrackSidebar';
 
 interface StudyTrackViewProps {
   selectedDomain: AwsDomain;
@@ -8,109 +14,87 @@ interface StudyTrackViewProps {
   onSelectSection: (section: PublicSection) => void;
 }
 
-// Pure Cloudscape Visual Refresh side-nav and detail container for the 4 CLF-C02 domains.
+type SourceFilter = 'all' | 'official' | 'community';
+
+// Live Study Track and Reviewer Library pulling approved notes from GET /api/reviewers.
 export function StudyTrackView({
   selectedDomain,
   domainEnterClass,
   onSelectDomain,
   onSelectSection,
 }: StudyTrackViewProps) {
+  const [notes, setNotes] = useState<ReviewerNote[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [sourceFilter, setSourceFilter] = useState<SourceFilter>('all');
+  const [activeNote, setActiveNote] = useState<ReviewerNote | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    fetchApprovedReviewers()
+      .then((data) => {
+        if (!cancelled) {
+          setNotes(data);
+          setError('');
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Unable to load reviewers.');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const activeDomain = CLF_C02_DOMAINS.find((d) => d.id === selectedDomain) ?? CLF_C02_DOMAINS[0];
+  const domainNotes = notes.filter((note) => {
+    if (note.awsDomain !== activeDomain.id) return false;
+    if (sourceFilter === 'official' && !note.isOfficialTrack) return false;
+    if (sourceFilter === 'community' && note.isOfficialTrack) return false;
+    if (!search.trim()) return true;
+    const term = search.trim().toLowerCase();
+    return (
+      note.title.toLowerCase().includes(term) ||
+      note.contentMarkdown.toLowerCase().includes(term) ||
+      note.submittedBy.toLowerCase().includes(term)
+    );
+  });
 
   return (
     <div className="grid h-full min-h-0 gap-4 overflow-hidden lg:grid-cols-12 2xl:gap-5">
-      <nav
-        aria-label="Study track domains"
-        className="aws-card flex min-h-0 flex-col justify-between overflow-hidden lg:col-span-4"
-      >
-        <div>
-          <div className="aws-card-header px-5 py-3.5 text-sm font-bold text-[#0f141a]">Exam domains</div>
-          <div className="divide-y divide-[#e9ebed]">
-            {CLF_C02_DOMAINS.map((domain) => {
-              const active = domain.id === activeDomain.id;
-              return (
-                <button
-                  key={domain.id}
-                  type="button"
-                  onClick={() => onSelectDomain(domain.id)}
-                  className={`flex w-full items-center justify-between px-5 py-3 text-left transition-all duration-150 active:scale-[0.99] 2xl:py-4 ${
-                    active
-                      ? 'bg-[#f0fbff] text-[#006ce0]'
-                      : 'text-[#414d5c] hover:bg-[#f8f9fa] hover:pl-6 hover:text-[#0f141a]'
-                  }`}
-                >
-                  <div>
-                    <p className="text-xs font-semibold text-[#5f6b7a]">{domain.code}</p>
-                    <p className="text-sm font-bold 2xl:text-[15px]">{domain.label}</p>
-                  </div>
-                  <span className="rounded-[8px] border border-[#d5dbdb] bg-[#f8f9fa] px-2.5 py-0.5 text-xs font-bold text-[#0f141a]">
-                    {domain.weight}%
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <StudyTrackSidebar
+        activeDomainId={activeDomain.id}
+        notes={notes}
+        onSelectDomain={(domain) => {
+          setActiveNote(null);
+          onSelectDomain(domain);
+        }}
+      />
 
-        <div className="aws-card-footer px-5 py-3 text-xs font-semibold text-[#5f6b7a]">
-          Published reviewers: 0
-        </div>
-      </nav>
-
-      <section
-        key={activeDomain.id}
-        className={`${domainEnterClass} aws-card flex min-h-0 flex-col justify-between overflow-hidden lg:col-span-8`}
-      >
-        <div>
-          <div className="aws-card-header flex flex-wrap items-center justify-between gap-2 px-6 py-4 2xl:px-7">
-            <div>
-              <h1 className="text-xl font-bold text-[#0f141a] 2xl:text-2xl">{activeDomain.label}</h1>
-              <p className="mt-0.5 text-xs text-[#5f6b7a] 2xl:text-sm">
-                {activeDomain.code} ({activeDomain.weight}% of scored exam)
-              </p>
-            </div>
-            <span className="rounded-[8px] border border-[#d5dbdb] bg-[#f8f9fa] px-3 py-1 text-xs font-bold text-[#5f6b7a]">
-              0 notes
-            </span>
-          </div>
-
-          <div className="px-6 pt-4 2xl:px-7 2xl:pt-5">
-            <p className="text-sm leading-relaxed text-[#414d5c] 2xl:text-base">{activeDomain.summary}</p>
-
-            <div className="mt-3.5 flex flex-wrap gap-2">
-              {activeDomain.examples.map((topic) => (
-                <span
-                  key={topic}
-                  className="rounded-[8px] border border-[#d5dbdb] bg-[#f8f9fa] px-2.5 py-1 text-xs font-semibold text-[#414d5c]"
-                >
-                  {topic}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-5 rounded-[12px] border border-[#e9ebed] bg-[#f8f9fa] p-5">
-              <p className="text-sm font-bold text-[#0f141a] 2xl:text-base">
-                No reviewers added for {activeDomain.label} yet
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#5f6b7a] 2xl:text-sm">
-                Once you begin reviewing and add Markdown notes for this domain, they will list here in order
-                with Planned, InProgress, and Completed statuses.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="aws-card-footer flex shrink-0 items-center justify-between px-6 py-3.5 text-sm 2xl:px-7 2xl:py-4">
-          <span className="text-xs text-[#5f6b7a]">Official track and approved community notes</span>
-          <button
-            type="button"
-            onClick={() => onSelectSection('submit')}
-            className="text-xs font-bold text-[#006ce0] hover:text-[#0057b7] hover:underline 2xl:text-sm"
-          >
-            Contribute a community note
-          </button>
-        </div>
-      </section>
+      <div className="flex min-h-0 flex-col overflow-hidden lg:col-span-8">
+        {activeNote ? (
+          <ReviewerReaderPane note={activeNote} onBack={() => setActiveNote(null)} />
+        ) : (
+          <ReviewerListPane
+            domain={activeDomain}
+            enterClass={domainEnterClass}
+            notes={domainNotes}
+            loading={loading}
+            error={error}
+            search={search}
+            sourceFilter={sourceFilter}
+            onSearchChange={setSearch}
+            onFilterChange={setSourceFilter}
+            onOpenNote={setActiveNote}
+            onSelectSection={onSelectSection}
+          />
+        )}
+      </div>
     </div>
   );
 }
