@@ -11,9 +11,9 @@ export const EXAM_FACTS = [
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  'The AWS Certified Cloud Practitioner (CLF-C02) is Amazon Web Services\'s entry-level certification. It validates practical understanding of the AWS Cloud, including why organizations move to the cloud, how AWS global infrastructure works, which core services solve common problems, how security responsibilities split between AWS and the customer, and how AWS billing and support tiers operate.',
-  'Unlike Associate-level exams, CLF-C02 does not test hands-on coding, deep networking math, or CLI troubleshooting. Instead, questions present short business or technical scenarios and ask you to match them to the right AWS service, architecture principle, security control, or pricing model.',
-  'Out of 65 questions, 50 count toward your scaled score (100 to 1,000, with 700 required to pass) and 15 are unscored experimental items mixed in without labels. Questions come in multiple-choice (1 of 4) and multiple-response (2 of 5) formats, with no penalty for wrong guesses.',
+  'The AWS Certified Cloud Practitioner (CLF-C02) exam tests your overall understanding of the AWS Cloud. You do not need to be an IT expert or know how to code to pass it, and it covers core AWS services, cloud value, shared security responsibility, and billing.',
+  'What is NOT on the exam: you will not be tested on coding, designing complex cloud systems, troubleshooting, or performance testing. Instead, questions use short scenarios in multiple-choice (1 right answer) and multiple-response (2 or more right answers) formats.',
+  'Out of 65 total questions, 50 are scored and 15 are unscored test items mixed in without labels. You need 700 out of 1,000 overall to pass (you do not have to pass every single section individually). Unanswered questions count as wrong with no guessing penalty, so always pick an answer.',
 ];
 
 export const ABOUT_HIGHLIGHTS = [

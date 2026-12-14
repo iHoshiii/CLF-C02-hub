@@ -1,23 +1,23 @@
 import type { DomainInfo } from '../types/aws';
 
-// Official CLF-C02 domain blueprint using AWS Cloudscape chart categorical colors.
+// Official CLF-C02 domain blueprint using plain-English descriptions and AWS chart colors.
 export const CLF_C02_DOMAINS: DomainInfo[] = [
   {
     id: 'CloudConcepts',
     code: 'D1',
     label: 'Cloud Concepts',
     weight: 24,
-    summary: 'Value of AWS Cloud, Well-Architected 6 pillars, Cloud Adoption Framework, and migration strategies.',
-    examples: ['CapEx vs OpEx', 'Elasticity & Agility', 'Well-Architected Pillars', 'AWS DMS & Snowball'],
-    barClass: 'bg-[#0f1b2a]',
+    summary: 'Why use the cloud, design rules (Well-Architected Framework), moving to the cloud, and cloud cost savings.',
+    examples: ['Cloud Criteria', 'Well-Architected Framework', 'CAF & Migration', 'TCO & CapEx vs OpEx'],
+    barClass: 'bg-[#232f3e]',
   },
   {
     id: 'Security',
     code: 'D2',
     label: 'Security & Compliance',
     weight: 30,
-    summary: 'Shared Responsibility Model, IAM access control, governance, encryption, and threat detection.',
-    examples: ['Shared Responsibility', 'IAM Roles & MFA', 'CloudTrail & Config', 'GuardDuty, WAF, Shield'],
+    summary: 'Who is responsible for what (Shared Responsibility Model), access control (IAM), encryption, and security tools.',
+    examples: ['Shared Responsibility', 'IAM Roles & MFA', 'Encryption & KMS', 'CloudTrail, GuardDuty, WAF'],
     barClass: 'bg-[#ec7211]',
   },
   {
@@ -25,17 +25,17 @@ export const CLF_C02_DOMAINS: DomainInfo[] = [
     code: 'D3',
     label: 'Cloud Technology & Services',
     weight: 34,
-    summary: 'Global infrastructure, compute, networking, storage, managed databases, and core AI/ML services.',
-    examples: ['Regions, AZs, Edge', 'EC2 & Lambda', 'S3, EBS, EFS', 'RDS, DynamoDB, VPC'],
-    barClass: 'bg-[#006ce0]',
+    summary: "Core AWS services (compute, storage, databases, networking, AI/ML) and how AWS's global network works.",
+    examples: ['Regions, AZs, Edge', 'EC2 & Lambda', 'S3, EBS, EFS', 'RDS, DynamoDB, VPC, AI/ML'],
+    barClass: 'bg-[#0073bb]',
   },
   {
     id: 'Billing',
     code: 'D4',
     label: 'Billing, Pricing, & Support',
     weight: 12,
-    summary: 'Pricing models, cost visibility tools, consolidated billing, and AWS Support plan tiers.',
-    examples: ['On-Demand vs Savings Plans', 'Cost Explorer & Budgets', 'AWS Organizations', 'Support Plans'],
-    barClass: 'bg-[#037f0c]',
+    summary: 'Pricing models (like On-Demand vs. Reserved), budget tools, and AWS Support plans.',
+    examples: ['On-Demand vs Reserved', 'Savings Plans & Spot', 'Budgets & Cost Explorer', 'AWS Support Plans'],
+    barClass: 'bg-[#1d8102]',
   },
 ];

@@ -20,7 +20,7 @@ const SUB_TABS: { id: OverviewTab; label: string }[] = [
 
 const TAB_ORDER: readonly OverviewTab[] = ['about', 'domains', 'sample', 'traps'];
 
-// Pure Cloudscape underline tab bar (#006ce0 active bar) with directional left/right motion.
+// AWS-styled underline tab bar with orange gliding bar and directional transitions.
 export function ExamOverviewView({ onOpenDomainTrack, onSelectSection }: ExamOverviewViewProps) {
   const tab = useDirectionalState(TAB_ORDER, 'about', 'horizontal');
   const { containerRef, registerItem, rect } = useSlidingIndicator(tab.value);
@@ -44,7 +44,7 @@ export function ExamOverviewView({ onOpenDomainTrack, onSelectSection }: ExamOve
               aria-selected={active}
               onClick={() => tab.setValue(item.id)}
               className={`pb-2.5 text-sm font-bold transition-colors duration-200 active:scale-[0.98] ${
-                active ? 'text-[#006ce0]' : 'text-[#5f6b7a] hover:text-[#0f141a]'
+                active ? 'text-[#16191f]' : 'text-[#545b64] hover:text-[#16191f]'
               }`}
             >
               {item.label}
@@ -59,7 +59,7 @@ export function ExamOverviewView({ onOpenDomainTrack, onSelectSection }: ExamOve
             width: `${rect.width}px`,
             opacity: rect.visible ? 1 : 0,
           }}
-          className="pointer-events-none absolute bottom-0 left-0 h-[3px] bg-[#006ce0] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="pointer-events-none absolute bottom-0 left-0 h-[3px] bg-[#ec7211] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
         />
       </div>
 
