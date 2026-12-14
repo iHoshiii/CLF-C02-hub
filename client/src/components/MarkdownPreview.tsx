@@ -8,7 +8,7 @@ interface MarkdownPreviewProps {
 // Renders GitHub-flavored Markdown notes using editorial document typography.
 export function MarkdownPreview({ content }: MarkdownPreviewProps) {
   return (
-    <article className="markdown-body max-w-[68ch] text-[15px]">
+    <article className="markdown-body w-full text-[15px] 2xl:text-[16px]">
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
     </article>
   );
