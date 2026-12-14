@@ -7,7 +7,7 @@ export type ApprovalStatus = 'Pending' | 'Approved' | 'Rejected';
 
 export type ExamOption = 'A' | 'B' | 'C' | 'D';
 
-export type PublicSection = 'overview' | 'track' | 'exam' | 'submit';
+export type PublicSection = 'overview' | 'track' | 'exam';
 
 export type OverviewTab = 'about' | 'domains' | 'sample' | 'traps';
 

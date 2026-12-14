@@ -12,17 +12,17 @@ const NAV_ITEMS: { id: PublicSection; label: string }[] = [
   { id: 'exam', label: 'Practice Exam' },
 ];
 
-// Pure AWS Console Visual Refresh top navigation bar (#0f1b2a) with gliding orange underline.
+// Official AWS Squid Ink (#232f3e) top bar matching AWS Skill Builder and AWS Docs.
 export function PublicHeader({ activeSection, onSelectSection }: PublicHeaderProps) {
   const { containerRef, registerItem, rect } = useSlidingIndicator(activeSection);
 
   return (
-    <header className="h-14 shrink-0 border-b border-[#414d5c] bg-[#0f1b2a] text-[#fbfbfb]">
-      <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
+    <header className="h-14 shrink-0 border-b border-[#161e2d] bg-[#232f3e] text-white">
+      <div className="flex h-full w-full items-center justify-between gap-4 px-4 sm:px-6 2xl:px-8">
         <button
           type="button"
           onClick={() => onSelectSection('overview')}
-          className="text-left text-base font-bold tracking-tight text-[#fbfbfb] transition-transform duration-150 active:scale-[0.97] sm:text-lg"
+          className="text-left text-base font-bold tracking-tight text-white transition-transform duration-150 active:scale-[0.97] sm:text-lg"
         >
           CLF-C02 Hub
         </button>
@@ -38,7 +38,7 @@ export function PublicHeader({ activeSection, onSelectSection }: PublicHeaderPro
                   type="button"
                   onClick={() => onSelectSection(item.id)}
                   className={`flex h-full items-center text-sm font-semibold transition-colors duration-150 active:scale-[0.97] ${
-                    isActive ? 'text-white' : 'text-[#d1d5db] hover:text-white'
+                    isActive ? 'text-white' : 'text-[#d5dbdb] hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -56,18 +56,6 @@ export function PublicHeader({ activeSection, onSelectSection }: PublicHeaderPro
               className="pointer-events-none absolute bottom-0 left-0 h-[3px] bg-[#ff9900] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             />
           </div>
-
-          <button
-            type="button"
-            onClick={() => onSelectSection('submit')}
-            className={`rounded-[20px] border-2 px-4 py-1 text-xs font-bold transition-all duration-150 active:scale-[0.96] sm:text-sm ${
-              activeSection === 'submit'
-                ? 'border-[#ff9900] bg-[#ff9900] text-[#0f141a]'
-                : 'border-[#7d8998] bg-transparent text-[#fbfbfb] hover:border-white'
-            }`}
-          >
-            Submit note
-          </button>
         </nav>
       </div>
     </header>

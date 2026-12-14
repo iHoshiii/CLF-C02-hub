@@ -1,55 +1,110 @@
+import { useEffect, useRef } from 'react';
 import type { ReviewerNote } from '../types/api';
+import { CloudCriteriaStrip } from './CloudCriteriaStrip';
 import { MarkdownPreview } from './MarkdownPreview';
+import { WellArchitectedDiagram } from './WellArchitectedDiagram';
 
 interface ReviewerReaderPaneProps {
   note: ReviewerNote;
-  onBack: () => void;
+  lessonIndex: number;
+  totalLessons: number;
+  sidebarOpen: boolean;
+  onToggleSidebar: () => void;
+  onSelectLessonIndex: (index: number) => void;
 }
 
-// Inline Markdown document reader rendered inside the locked Study Track panel.
-export function ReviewerReaderPane({ note, onBack }: ReviewerReaderPaneProps) {
+// AWS Skill Builder scrollable lesson reader with fixed top/bottom navigation bars.
+export function ReviewerReaderPane({
+  note,
+  lessonIndex,
+  totalLessons,
+  sidebarOpen,
+  onToggleSidebar,
+  onSelectLessonIndex,
+}: ReviewerReaderPaneProps) {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [note.id]);
+
+  const hasPrev = lessonIndex > 0;
+  const hasNext = lessonIndex < totalLessons - 1;
+
   return (
-    <div className="aws-enter-ltr aws-card flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div className="aws-card-header flex shrink-0 flex-wrap items-center justify-between gap-3 px-6 py-3.5">
-        <div className="min-w-0">
+    <section className="flex min-h-0 flex-1 flex-col overflow-hidden bg-white">
+      <div className="flex shrink-0 items-center justify-between border-b border-[#eaeded] px-6 py-2.5">
+        <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={onBack}
-            className="text-xs font-bold text-[#006ce0] hover:text-[#0057b7] hover:underline"
+            onClick={onToggleSidebar}
+            title={sidebarOpen ? 'Hide lessons sidebar' : 'Show lessons sidebar'}
+            className="rounded-[4px] border border-[#d5dbdb] bg-white px-2.5 py-1 text-xs font-semibold text-[#16191f] hover:bg-[#f2f3f3]"
           >
-            Back to reviewer list
+            {sidebarOpen ? '☰ Hide menu' : '☰ Lessons'}
           </button>
-          <h1 className="mt-1 truncate text-xl font-bold text-[#0f141a]">{note.title}</h1>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          <span className="rounded-[8px] border border-[#d5dbdb] bg-[#f8f9fa] px-2.5 py-0.5 text-[#414d5c]">
-            {note.isOfficialTrack ? `Official #${note.trackOrder}` : 'Community'}
+          <span className="text-xs italic text-[#545b64]">
+            Lesson {lessonIndex + 1} of {totalLessons}
           </span>
-          {note.isOfficialTrack && (
-            <span className="rounded-[8px] border border-[#006ce0]/30 bg-[#f0fbff] px-2.5 py-0.5 text-[#006ce0]">
-              {note.trackStatus}
-            </span>
+        </div>
+
+        <div className="flex items-center gap-3 text-xs">
+          <span className="font-semibold text-[#545b64]">
+            {note.isOfficialTrack ? 'Official Track' : `Community · ${note.submittedBy}`}
+          </span>
+          {note.sourceUrl && (
+            <a
+              href={note.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-[#0073bb] hover:text-[#005276] hover:underline"
+            >
+              AWS Docs
+            </a>
           )}
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
-        <MarkdownPreview content={note.contentMarkdown} />
+      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-8 py-6 2xl:px-12 2xl:py-8">
+        <div key={note.id} className="aws-panel-enter w-full">
+          <p className="text-xs italic text-[#545b64]">
+            Lesson {lessonIndex + 1} of {totalLessons}
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#16191f] 2xl:text-3xl">
+            {note.title}
+          </h1>
+          <div className="mt-3 h-[3px] w-16 bg-[#005276]" />
+          <div className="mt-5 border-t border-[#d5dbdb] pt-5">
+            {note.title.toLowerCase().includes('cloud computing basics') && <CloudCriteriaStrip />}
+            {note.title.toLowerCase().includes('well-architected') && <WellArchitectedDiagram />}
+            <MarkdownPreview content={note.contentMarkdown} />
+          </div>
+        </div>
       </div>
 
-      <div className="aws-card-footer flex shrink-0 flex-wrap items-center justify-between gap-2 px-6 py-3 text-xs text-[#5f6b7a]">
-        <span>By {note.submittedBy}</span>
-        {note.sourceUrl && (
-          <a
-            href={note.sourceUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold text-[#006ce0] hover:underline"
+      <div className="flex shrink-0 items-center justify-between border-t border-[#eaeded] bg-[#fafafa] px-6 py-2.5">
+        <span className="text-xs font-semibold text-[#545b64]">
+          Lesson {lessonIndex + 1} of {totalLessons}
+        </span>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            disabled={!hasPrev}
+            onClick={() => onSelectLessonIndex(lessonIndex - 1)}
+            className="aws-btn-normal px-4 py-1 text-xs disabled:opacity-40"
           >
-            Source reference
-          </a>
-        )}
+            Previous lesson
+          </button>
+          <button
+            type="button"
+            disabled={!hasNext}
+            onClick={() => onSelectLessonIndex(lessonIndex + 1)}
+            className="aws-btn-primary px-4 py-1 text-xs disabled:opacity-40"
+          >
+            Next lesson
+          </button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
