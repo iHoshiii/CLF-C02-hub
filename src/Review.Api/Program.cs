@@ -23,6 +23,8 @@ if (builder.Environment.IsDevelopment())
 
 var app = builder.Build();
 
+await app.SeedAdminOnStartupAsync();
+
 app.UseApiOpenApi();
 app.UseCors(CorsExtensions.FrontendPolicy);
 app.UseRateLimiter();
@@ -31,6 +33,12 @@ app.UseAuthorization();
 
 app.MapHealthEndpoints();
 app.MapAdminAuthEndpoints();
+app.MapPublicReviewerEndpoints();
+app.MapPublicExamEndpoints();
+app.MapAdminReviewerEndpoints();
+app.MapAdminModerationEndpoints();
+app.MapAdminQuestionEndpoints();
+app.MapAdminImportEndpoints();
 
 app.Run();
 

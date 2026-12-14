@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@import "./styles/aws-tokens.css";
 @import "./styles/animations.css";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Open Sans", "Helvetica Neue", Roboto, Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -19,14 +20,14 @@ body,
 .markdown-body h2,
 .markdown-body h3 {
   font-weight: 700;
-  color: #16191f;
+  color: var(--aws-text-heading);
   margin-top: 0.75rem;
   margin-bottom: 0.35rem;
 }
 
 .markdown-body p {
   margin-bottom: 0.6rem;
-  color: #414d5c;
+  color: var(--aws-text-body);
   line-height: 1.6;
 }
 
@@ -34,15 +35,15 @@ body,
   list-style-type: disc;
   padding-left: 1.2rem;
   margin-bottom: 0.6rem;
-  color: #414d5c;
+  color: var(--aws-text-body);
 }
 
 .markdown-body code {
   font-family: var(--font-mono);
-  background-color: #f2f3f3;
-  border: 1px solid #d5dbdb;
-  border-radius: 2px;
+  background-color: var(--aws-bg-subtle);
+  border: 1px solid var(--aws-border-container);
+  border-radius: 4px;
   padding: 0.08rem 0.3rem;
   font-size: 0.8rem;
-  color: #16191f;
+  color: var(--aws-text-heading);
 }

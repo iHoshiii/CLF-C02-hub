@@ -12,17 +12,17 @@ const NAV_ITEMS: { id: PublicSection; label: string }[] = [
   { id: 'exam', label: 'Practice Exam' },
 ];
 
-// AWS Console Squid Ink top bar with gliding orange active underline.
+// Pure AWS Console Visual Refresh top navigation bar (#0f1b2a) with gliding orange underline.
 export function PublicHeader({ activeSection, onSelectSection }: PublicHeaderProps) {
   const { containerRef, registerItem, rect } = useSlidingIndicator(activeSection);
 
   return (
-    <header className="h-14 shrink-0 border-b border-[#161e2d] bg-[#232f3e] text-white">
+    <header className="h-14 shrink-0 border-b border-[#414d5c] bg-[#0f1b2a] text-[#fbfbfb]">
       <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
         <button
           type="button"
           onClick={() => onSelectSection('overview')}
-          className="text-left text-base font-bold tracking-tight text-white transition-transform duration-150 active:scale-[0.97] sm:text-lg"
+          className="text-left text-base font-bold tracking-tight text-[#fbfbfb] transition-transform duration-150 active:scale-[0.97] sm:text-lg"
         >
           CLF-C02 Hub
         </button>
@@ -37,7 +37,7 @@ export function PublicHeader({ activeSection, onSelectSection }: PublicHeaderPro
                   ref={registerItem(item.id)}
                   type="button"
                   onClick={() => onSelectSection(item.id)}
-                  className={`flex h-full items-center text-sm font-medium transition-colors duration-150 active:scale-[0.97] sm:text-[15px] ${
+                  className={`flex h-full items-center text-sm font-semibold transition-colors duration-150 active:scale-[0.97] ${
                     isActive ? 'text-white' : 'text-[#d1d5db] hover:text-white'
                   }`}
                 >
@@ -60,10 +60,10 @@ export function PublicHeader({ activeSection, onSelectSection }: PublicHeaderPro
           <button
             type="button"
             onClick={() => onSelectSection('submit')}
-            className={`rounded-[20px] border px-4 py-1.5 text-sm font-semibold transition-all duration-150 active:scale-[0.96] ${
+            className={`rounded-[20px] border-2 px-4 py-1 text-xs font-bold transition-all duration-150 active:scale-[0.96] sm:text-sm ${
               activeSection === 'submit'
-                ? 'border-[#ff9900] bg-[#ff9900] text-[#16191f]'
-                : 'border-[#7d8998] bg-transparent text-white hover:border-white'
+                ? 'border-[#ff9900] bg-[#ff9900] text-[#0f141a]'
+                : 'border-[#7d8998] bg-transparent text-[#fbfbfb] hover:border-white'
             }`}
           >
             Submit note
