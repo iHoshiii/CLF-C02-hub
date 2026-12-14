@@ -106,8 +106,8 @@ export function AdminReviewersTab({ token }: AdminReviewersTabProps) {
     <div className="aws-card flex h-full min-h-0 flex-col overflow-hidden">
       <div className="aws-card-header flex shrink-0 items-center justify-between px-5 py-3">
         <div>
-          <h2 className="text-sm font-bold text-[#0f141a]">Approved reviewers &amp; official track</h2>
-          <p className="text-xs text-[#5f6b7a]">{notes.length} approved note(s)</p>
+          <h2 className="text-sm font-bold text-[#16191f]">Approved reviewers &amp; official track</h2>
+          <p className="text-xs text-[#545b64]">{notes.length} approved note(s)</p>
         </div>
         <button type="button" onClick={() => setEditing('new')} className="aws-btn-primary px-4 py-1.5 text-xs">
           New reviewer
@@ -115,13 +115,13 @@ export function AdminReviewersTab({ token }: AdminReviewersTabProps) {
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
-        {loading && <p className="text-sm text-[#5f6b7a]">Loading...</p>}
-        {error && <p className="mb-3 text-xs font-bold text-[#db0000]">{error}</p>}
+        {loading && <p className="text-sm text-[#545b64]">Loading...</p>}
+        {error && <p className="mb-3 text-xs font-bold text-[#d13212]">{error}</p>}
         {!loading && notes.length === 0 && (
-          <p className="text-sm text-[#5f6b7a]">No approved reviewers yet. Click New reviewer or use AI Bulk Import.</p>
+          <p className="text-sm text-[#545b64]">No approved reviewers yet. Click New reviewer or use AI Bulk Import.</p>
         )}
 
-        <div className="divide-y divide-[#e9ebed]">
+        <div className="divide-y divide-[#eaeded]">
           {notes.map((note, idx) => (
             <AdminReviewerRow
               key={note.id}

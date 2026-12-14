@@ -79,8 +79,8 @@ export function AdminQuestionsTab({ token }: AdminQuestionsTabProps) {
     <div className="aws-card flex h-full min-h-0 flex-col overflow-hidden">
       <div className="aws-card-header flex shrink-0 items-center justify-between px-5 py-3">
         <div>
-          <h2 className="text-sm font-bold text-[#0f141a]">Exam question bank</h2>
-          <p className="text-xs text-[#5f6b7a]">{questions.length} total question(s)</p>
+          <h2 className="text-sm font-bold text-[#16191f]">Exam question bank</h2>
+          <p className="text-xs text-[#545b64]">{questions.length} total question(s)</p>
         </div>
         <button type="button" onClick={() => setEditing('new')} className="aws-btn-primary px-4 py-1.5 text-xs">
           New question
@@ -88,24 +88,24 @@ export function AdminQuestionsTab({ token }: AdminQuestionsTabProps) {
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
-        {loading && <p className="text-sm text-[#5f6b7a]">Loading...</p>}
-        {error && <p className="mb-3 text-xs font-bold text-[#db0000]">{error}</p>}
+        {loading && <p className="text-sm text-[#545b64]">Loading...</p>}
+        {error && <p className="mb-3 text-xs font-bold text-[#d13212]">{error}</p>}
         {!loading && questions.length === 0 && (
-          <p className="text-sm text-[#5f6b7a]">No questions yet. Add one here or use AI Bulk Import.</p>
+          <p className="text-sm text-[#545b64]">No questions yet. Add one here or use AI Bulk Import.</p>
         )}
 
-        <div className="divide-y divide-[#e9ebed]">
+        <div className="divide-y divide-[#eaeded]">
           {questions.map((q) => (
             <div key={q.id} className="flex items-start justify-between gap-4 py-3">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-[#0f141a]">{q.questionText}</p>
-                <p className="mt-0.5 text-xs text-[#5f6b7a]">
+                <p className="text-sm font-bold text-[#16191f]">{q.questionText}</p>
+                <p className="mt-0.5 text-xs text-[#545b64]">
                   {q.awsDomain} · Answer: {q.correctOption} · {q.isPublished ? 'Published' : 'Draft'}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-3">
-                <button type="button" onClick={() => setEditing(q)} className="text-xs font-bold text-[#006ce0] hover:underline">Edit</button>
-                <button type="button" onClick={() => void handleDelete(q.id)} className="text-xs font-bold text-[#db0000] hover:underline">Delete</button>
+                <button type="button" onClick={() => setEditing(q)} className="text-xs font-bold text-[#0073bb] hover:text-[#005276] hover:underline">Edit</button>
+                <button type="button" onClick={() => void handleDelete(q.id)} className="text-xs font-bold text-[#d13212] hover:underline">Delete</button>
               </div>
             </div>
           ))}

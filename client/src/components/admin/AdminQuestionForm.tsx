@@ -41,10 +41,10 @@ export function AdminQuestionForm({ initial, saving, onSave, onCancel }: AdminQu
   return (
     <form onSubmit={handleSubmit} className="aws-card flex h-full min-h-0 flex-col overflow-hidden">
       <div className="aws-card-header flex shrink-0 items-center justify-between px-5 py-3">
-        <h2 className="text-sm font-bold text-[#0f141a]">
+        <h2 className="text-sm font-bold text-[#16191f]">
           {initial ? `Edit question #${initial.id}` : 'New exam question'}
         </h2>
-        <button type="button" onClick={onCancel} className="text-xs font-bold text-[#006ce0] hover:underline">
+        <button type="button" onClick={onCancel} className="text-xs font-bold text-[#0073bb] hover:text-[#005276] hover:underline">
           Cancel
         </button>
       </div>
@@ -79,7 +79,7 @@ export function AdminQuestionForm({ initial, saving, onSave, onCancel }: AdminQu
             <textarea required rows={3} value={explanation} onChange={(e) => setExplanation(e.target.value)} className="aws-input mt-1 w-full p-2.5 text-xs font-normal" />
           </label>
           <label className="flex items-center gap-2 text-xs font-bold">
-            <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="h-4 w-4 accent-[#006ce0]" />
+            <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="h-4 w-4 accent-[#232f3e]" />
             Published (included in practice exams)
           </label>
         </div>

@@ -19,7 +19,7 @@ const ADMIN_TABS: { id: AdminTab; label: string }[] = [
 
 const TAB_ORDER: readonly AdminTab[] = ['reviewers', 'questions', 'import', 'queue'];
 
-// Pure Cloudscape Visual Refresh Admin console at "/admin" with full JWT-protected CRUD tabs.
+// Calm AWS Admin console at "/admin" with full JWT-protected CRUD tabs.
 export function AdminPage() {
   const [token, setToken] = useState<string>(() => sessionStorage.getItem('admin_token') ?? '');
   const tab = useDirectionalState(TAB_ORDER, 'reviewers', 'horizontal');
@@ -40,18 +40,18 @@ export function AdminPage() {
   }
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f6f6f7] text-[#0f141a]">
-      <header className="h-14 shrink-0 border-b border-[#414d5c] bg-[#0f1b2a] text-[#fbfbfb]">
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f2f3f3] text-[#16191f]">
+      <header className="h-14 shrink-0 border-b border-[#37475a] bg-[#232f3e] text-white">
         <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-4 sm:px-8">
           <span className="text-base font-bold tracking-tight sm:text-lg">CLF-C02 Hub Admin</span>
           <div className="flex items-center gap-5 text-sm">
-            <Link to="/" className="font-semibold text-[#d1d5db] hover:text-white">
+            <Link to="/" className="font-semibold text-[#d5dbdb] hover:text-white">
               Public site
             </Link>
             <button
               type="button"
               onClick={handleSignOut}
-              className="rounded-[20px] border-2 border-[#7d8998] px-4 py-1 text-xs font-bold hover:border-white"
+              className="rounded-[2px] border border-[#879596] px-4 py-1 text-xs font-bold hover:border-white"
             >
               Sign out
             </button>
@@ -76,7 +76,7 @@ export function AdminPage() {
                 aria-selected={active}
                 onClick={() => tab.setValue(item.id)}
                 className={`pb-2.5 text-sm font-bold transition-colors ${
-                  active ? 'text-[#006ce0]' : 'text-[#5f6b7a] hover:text-[#0f141a]'
+                  active ? 'text-[#16191f]' : 'text-[#545b64] hover:text-[#16191f]'
                 }`}
               >
                 {item.label}
@@ -90,7 +90,7 @@ export function AdminPage() {
               width: `${rect.width}px`,
               opacity: rect.visible ? 1 : 0,
             }}
-            className="pointer-events-none absolute bottom-0 left-0 h-[3px] bg-[#006ce0] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute bottom-0 left-0 h-[3px] bg-[#ec7211] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           />
         </div>
 

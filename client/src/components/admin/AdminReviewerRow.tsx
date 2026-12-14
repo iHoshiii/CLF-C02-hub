@@ -20,11 +20,11 @@ export function AdminReviewerRow({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 py-3">
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-bold text-[#0f141a]">
+        <p className="truncate text-sm font-bold text-[#16191f]">
           {note.isOfficialTrack ? `#${note.trackOrder} ` : ''}
           {note.title}
         </p>
-        <p className="text-xs text-[#5f6b7a]">
+        <p className="text-xs text-[#545b64]">
           {note.awsDomain} · {note.isOfficialTrack ? 'Official Track' : 'Community'} · {note.submittedBy}
         </p>
       </div>
@@ -38,16 +38,16 @@ export function AdminReviewerRow({
           <option value="InProgress">InProgress</option>
           <option value="Completed">Completed</option>
         </select>
-        <button type="button" onClick={() => onMove(-1)} className="rounded border border-[#d5dbdb] px-2 py-1 text-xs font-bold hover:border-[#006ce0]">
+        <button type="button" onClick={() => onMove(-1)} className="rounded-[2px] border border-[#d5dbdb] px-2 py-1 text-xs font-bold text-[#16191f] hover:border-[#879596] hover:bg-[#fafafa]">
           Up
         </button>
-        <button type="button" onClick={() => onMove(1)} className="rounded border border-[#d5dbdb] px-2 py-1 text-xs font-bold hover:border-[#006ce0]">
+        <button type="button" onClick={() => onMove(1)} className="rounded-[2px] border border-[#d5dbdb] px-2 py-1 text-xs font-bold text-[#16191f] hover:border-[#879596] hover:bg-[#fafafa]">
           Down
         </button>
-        <button type="button" onClick={onEdit} className="text-xs font-bold text-[#006ce0] hover:underline">
+        <button type="button" onClick={onEdit} className="text-xs font-bold text-[#0073bb] hover:text-[#005276] hover:underline">
           Edit
         </button>
-        <button type="button" onClick={onDelete} className="text-xs font-bold text-[#db0000] hover:underline">
+        <button type="button" onClick={onDelete} className="text-xs font-bold text-[#d13212] hover:underline">
           Delete
         </button>
       </div>

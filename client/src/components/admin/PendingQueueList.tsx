@@ -10,12 +10,12 @@ interface PendingQueueListProps {
 export function PendingQueueList({ pending, selectedId, onSelect }: PendingQueueListProps) {
   return (
     <div className="aws-card flex min-h-0 flex-col overflow-hidden lg:col-span-4">
-      <div className="aws-card-header shrink-0 px-5 py-3 text-sm font-bold text-[#0f141a]">
+      <div className="aws-card-header shrink-0 px-5 py-3 text-sm font-bold text-[#16191f]">
         Pending queue ({pending.length})
       </div>
-      <div className="min-h-0 flex-1 divide-y divide-[#e9ebed] overflow-y-auto">
+      <div className="min-h-0 flex-1 divide-y divide-[#eaeded] overflow-y-auto">
         {pending.length === 0 && (
-          <p className="p-5 text-xs text-[#5f6b7a]">No pending community submissions.</p>
+          <p className="p-5 text-xs text-[#545b64]">No pending community submissions.</p>
         )}
         {pending.map((item) => (
           <button
@@ -23,11 +23,11 @@ export function PendingQueueList({ pending, selectedId, onSelect }: PendingQueue
             type="button"
             onClick={() => onSelect(item)}
             className={`block w-full px-5 py-3 text-left transition-colors ${
-              selectedId === item.id ? 'bg-[#f0fbff] text-[#006ce0]' : 'hover:bg-[#f8f9fa]'
+              selectedId === item.id ? 'bg-[#f2f3f3] text-[#16191f]' : 'hover:bg-[#fafafa]'
             }`}
           >
             <p className="truncate text-sm font-bold">{item.title}</p>
-            <p className="text-xs text-[#5f6b7a]">
+            <p className="text-xs text-[#545b64]">
               {item.awsDomain} · By {item.submittedBy}
             </p>
           </button>

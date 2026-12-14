@@ -78,11 +78,11 @@ export function AdminApprovalTab({ token }: AdminApprovalTabProps) {
 
       <div className="aws-card flex min-h-0 flex-col overflow-hidden lg:col-span-8">
         <div className="aws-card-header flex shrink-0 items-center justify-between px-5 py-3">
-          <span className="text-sm font-bold text-[#0f141a]">
+          <span className="text-sm font-bold text-[#16191f]">
             {selected ? `Review submission #${selected.id}` : 'Select a submission'}
           </span>
           {selected && (
-            <button type="button" onClick={() => setPreview((p) => !p)} className="text-xs font-bold text-[#006ce0] hover:underline">
+            <button type="button" onClick={() => setPreview((p) => !p)} className="text-xs font-bold text-[#0073bb] hover:text-[#005276] hover:underline">
               {preview ? 'Edit markdown' : 'Preview'}
             </button>
           )}
@@ -100,7 +100,7 @@ export function AdminApprovalTab({ token }: AdminApprovalTabProps) {
                 </select>
               </div>
               {preview ? (
-                <div className="min-h-0 flex-1 overflow-y-auto rounded-[8px] border border-[#e9ebed] bg-[#f8f9fa] p-4">
+                <div className="min-h-0 flex-1 overflow-y-auto rounded-[4px] border border-[#d5dbdb] bg-[#fafafa] p-4">
                   <MarkdownPreview content={markdown} />
                 </div>
               ) : (
@@ -108,9 +108,9 @@ export function AdminApprovalTab({ token }: AdminApprovalTabProps) {
               )}
             </div>
             <div className="aws-card-footer flex shrink-0 items-center justify-between gap-3 px-5 py-3">
-              {error ? <span className="text-xs font-bold text-[#db0000]">{error}</span> : <span className="text-xs text-[#5f6b7a]">By {selected.submittedBy}</span>}
+              {error ? <span className="text-xs font-bold text-[#d13212]">{error}</span> : <span className="text-xs text-[#545b64]">By {selected.submittedBy}</span>}
               <div className="flex gap-2.5">
-                <button type="button" disabled={busy} onClick={() => void handleReject()} className="rounded-[20px] border-2 border-[#db0000] bg-white px-4 py-1.5 text-xs font-bold text-[#db0000] hover:bg-[#fff5f5] disabled:opacity-50">
+                <button type="button" disabled={busy} onClick={() => void handleReject()} className="rounded-[2px] border border-[#d13212] bg-white px-4 py-1.5 text-xs font-bold text-[#d13212] hover:bg-[#fdf3f1] disabled:opacity-50">
                   Reject
                 </button>
                 <button type="button" disabled={busy} onClick={() => void handleApprove()} className="aws-btn-primary px-5 py-1.5 text-xs disabled:opacity-50">
@@ -120,7 +120,7 @@ export function AdminApprovalTab({ token }: AdminApprovalTabProps) {
             </div>
           </>
         ) : (
-          <div className="flex flex-1 items-center justify-center p-6 text-sm text-[#5f6b7a]">
+          <div className="flex flex-1 items-center justify-center p-6 text-sm text-[#545b64]">
             Queue is clear.
           </div>
         )}
