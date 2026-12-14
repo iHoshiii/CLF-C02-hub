@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ReviewerNote } from '../types/api';
-import { CloudCriteriaStrip } from './CloudCriteriaStrip';
-import { MarkdownPreview } from './MarkdownPreview';
-import { WellArchitectedDiagram } from './WellArchitectedDiagram';
+import { LessonContentRenderer } from './LessonContentRenderer';
 
 interface ReviewerReaderPaneProps {
   note: ReviewerNote;
@@ -75,9 +73,7 @@ export function ReviewerReaderPane({
           </h1>
           <div className="mt-3 h-[3px] w-16 bg-[#005276]" />
           <div className="mt-5 border-t border-[#d5dbdb] pt-5">
-            {note.title.toLowerCase().includes('cloud computing basics') && <CloudCriteriaStrip />}
-            {note.title.toLowerCase().includes('well-architected') && <WellArchitectedDiagram />}
-            <MarkdownPreview content={note.contentMarkdown} />
+            <LessonContentRenderer content={note.contentMarkdown} />
           </div>
         </div>
       </div>
