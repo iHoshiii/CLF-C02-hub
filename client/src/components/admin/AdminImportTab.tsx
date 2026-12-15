@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { bulkImportTopic } from '../../lib/adminApi';
 
 interface AdminImportTabProps {
@@ -37,6 +38,7 @@ const SAMPLE_IMPORT_JSON = JSON.stringify(
 
 // AI-friendly JSON bulk import tab calling POST /api/admin/import in one request.
 export function AdminImportTab({ token }: AdminImportTabProps) {
+  const qc = useQueryClient();
   const [rawJson, setRawJson] = useState(SAMPLE_IMPORT_JSON);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState('');
@@ -59,6 +61,7 @@ export function AdminImportTab({ token }: AdminImportTabProps) {
       setResult(
         `Imported "${response.reviewer.title}" (#${response.reviewer.id}) with ${response.importedQuestionCount} linked question(s).`
       );
+      void qc.invalidateQueries({ queryKey: ['admin-questions'] });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Bulk import failed.');
     } finally {
