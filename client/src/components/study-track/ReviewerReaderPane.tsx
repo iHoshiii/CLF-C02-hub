@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { ReviewerNote } from '../types/api';
+import type { ReviewerNote } from '../../types/api';
 import { LessonContentRenderer } from './LessonContentRenderer';
 
 interface ReviewerReaderPaneProps {

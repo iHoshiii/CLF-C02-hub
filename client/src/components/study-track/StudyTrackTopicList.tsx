@@ -1,13 +1,11 @@
-import type { ReviewerNote } from '../types/api';
-import type { DomainInfo, TrackStatus } from '../types/aws';
+import type { ReviewerNote } from '../../types/api';
+import type { DomainInfo, TrackStatus } from '../../types/aws';
 
 interface StudyTrackTopicListProps {
   domain: DomainInfo;
   notes: ReviewerNote[];
   activeNoteId: number | null;
   search: string;
-  loading: boolean;
-  error: string;
   onSearchChange: (value: string) => void;
   onSelectNote: (note: ReviewerNote) => void;
 }
@@ -36,8 +34,6 @@ export function StudyTrackTopicList({
   notes,
   activeNoteId,
   search,
-  loading,
-  error,
   onSearchChange,
   onSelectNote,
 }: StudyTrackTopicListProps) {
@@ -70,9 +66,7 @@ export function StudyTrackTopicList({
       </div>
 
       <div className="min-h-0 flex-1 divide-y divide-[#eaeded] overflow-hidden">
-        {loading && <p className="p-4 text-xs text-[#545b64]">Loading lessons...</p>}
-        {error && <p className="p-4 text-xs font-semibold text-[#d13212]">{error}</p>}
-        {!loading && !error && notes.length === 0 && (
+        {notes.length === 0 && (
           <p className="p-4 text-xs leading-relaxed text-[#545b64]">No lessons published yet.</p>
         )}
 

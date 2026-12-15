@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ServerRackGraphic } from './ServerRackGraphic';
+import { ServerRackGraphic } from '../../../common/ServerRackGraphic';
 
 const STAGES = [
   { label: 'Small', specs: '2 vCPU · 2 GB', box: 'h-20 w-24', icon: 'h-7 w-7' },

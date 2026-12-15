@@ -1,4 +1,4 @@
-import type { CloudCriterionIconId } from '../data/cloudCriteria';
+import type { CloudCriterionIconId } from '../../../../data/domain1/cloudCriteria';
 
 interface CloudCriteriaIconProps {
   id: CloudCriterionIconId;

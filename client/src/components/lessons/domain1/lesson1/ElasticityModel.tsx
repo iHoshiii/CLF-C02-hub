@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ELASTICITY_STEPS } from '../data/elasticitySteps';
-import '../styles/scaling-animations.css';
+import { ELASTICITY_STEPS } from '../../../../data/domain1/elasticitySteps';
+import '../../../../styles/scaling-animations.css';
 import { ElasticityWaveChart } from './ElasticityWaveChart';
-import { ServerRackGraphic } from './ServerRackGraphic';
+import { ServerRackGraphic } from '../../../common/ServerRackGraphic';
 
 const TOTAL_SLOTS = [1, 2, 3, 4];
 const TOTAL_LOOPS = 2;

@@ -1,5 +1,5 @@
-import '../styles/scaling-animations.css';
-import '../styles/well-architected.css';
+import '../../../../styles/scaling-animations.css';
+import '../../../../styles/well-architected.css';
 import { HorizontalScalingPanel } from './HorizontalScalingPanel';
 import { VerticalScalingPanel } from './VerticalScalingPanel';
 

@@ -1,4 +1,4 @@
-import { MarkdownPreview } from './MarkdownPreview';
+import { MarkdownPreview } from '../common/MarkdownPreview';
 
 interface SubmitMarkdownPaneProps {
   markdown: string;

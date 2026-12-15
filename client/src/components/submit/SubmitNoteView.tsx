@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { CLF_C02_DOMAINS } from '../data/clfC02Domains';
-import { submitCommunityReviewer } from '../lib/publicApi';
-import type { AwsDomain } from '../types/aws';
+import { CLF_C02_DOMAINS } from '../../data/clfC02Domains';
+import { submitCommunityReviewer } from '../../lib/publicApi';
+import type { AwsDomain } from '../../types/aws';
 import { SubmitMarkdownPane } from './SubmitMarkdownPane';
 
 const MAX_MARKDOWN_LENGTH = 25_000;

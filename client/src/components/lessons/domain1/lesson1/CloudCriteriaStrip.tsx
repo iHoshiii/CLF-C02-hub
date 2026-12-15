@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CLOUD_CRITERIA } from '../data/cloudCriteria';
-import '../styles/well-architected.css';
+import { CLOUD_CRITERIA } from '../../../../data/domain1/cloudCriteria';
+import '../../../../styles/well-architected.css';
 import { CloudCriteriaIcon } from './CloudCriteriaIcon';
 
 // Horizontal icon strip with smooth height expansion and center pop-in details below.

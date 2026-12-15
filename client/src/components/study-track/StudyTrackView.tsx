@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { CLF_C02_DOMAINS } from '../data/clfC02Domains';
-import { fetchApprovedReviewers } from '../lib/publicApi';
-import type { ReviewerNote } from '../types/api';
-import type { AwsDomain } from '../types/aws';
+import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { CLF_C02_DOMAINS } from '../../data/clfC02Domains';
+import { STUDY_TRACK_LESSONS } from '../../data/studyTrackLessons';
+import type { AwsDomain } from '../../types/aws';
 import { DomainTabBar } from './DomainTabBar';
 import { ReviewerReaderPane } from './ReviewerReaderPane';
 import { StudyTrackTopicList } from './StudyTrackTopicList';
@@ -13,56 +13,42 @@ interface StudyTrackViewProps {
   onSelectDomain: (domain: AwsDomain) => void;
 }
 
-// AWS Skill Builder style Study Track with top domain tabs and collapsible course sidebar.
+// Client-backed AWS Skill Builder Study Track with instant lesson loading and zero DB dependency.
 export function StudyTrackView({
   selectedDomain,
   domainEnterClass,
   onSelectDomain,
 }: StudyTrackViewProps) {
-  const [notes, setNotes] = useState<ReviewerNote[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [selectedNoteId, setSelectedNoteId] = useState<number | null>(null);
+  const [selectedNoteId, setSelectedNoteId] = useState<number | null>(() => {
+    const raw = searchParams.get('lesson');
+    const parsed = raw ? Number(raw) : NaN;
+    return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+  });
 
-  useEffect(() => {
-    let cancelled = false;
-    const loadNotes = (showSpinner: boolean) => {
-      if (showSpinner) setLoading(true);
-      fetchApprovedReviewers()
-        .then((data) => {
-          if (!cancelled) {
-            setNotes(data);
-            setError('');
-          }
-        })
-        .catch((err) => {
-          if (!cancelled) setError(err instanceof Error ? err.message : 'Unable to load reviewers.');
-        })
-        .finally(() => {
-          if (!cancelled && showSpinner) setLoading(false);
-        });
-    };
-
-    loadNotes(true);
-    const onFocus = () => loadNotes(false);
-    window.addEventListener('focus', onFocus);
-    return () => {
-      cancelled = true;
-      window.removeEventListener('focus', onFocus);
-    };
-  }, []);
+  const selectLesson = (noteId: number | null) => {
+    setSelectedNoteId(noteId);
+    setSearchParams(
+      (prev) => {
+        const updated = new URLSearchParams(prev);
+        if (noteId === null) updated.delete('lesson');
+        else updated.set('lesson', String(noteId));
+        return updated;
+      },
+      { replace: true }
+    );
+  };
 
   const activeDomain = CLF_C02_DOMAINS.find((d) => d.id === selectedDomain) ?? CLF_C02_DOMAINS[0];
-  const domainNotes = notes.filter((note) => {
+  const domainNotes = STUDY_TRACK_LESSONS.filter((note) => {
     if (note.awsDomain !== activeDomain.id) return false;
     if (!search.trim()) return true;
     const term = search.trim().toLowerCase();
     return (
       note.title.toLowerCase().includes(term) ||
-      note.contentMarkdown.toLowerCase().includes(term) ||
-      note.submittedBy.toLowerCase().includes(term)
+      note.contentMarkdown.toLowerCase().includes(term)
     );
   });
 
@@ -76,9 +62,9 @@ export function StudyTrackView({
     <div className="flex h-full min-h-0 flex-col gap-3 overflow-hidden">
       <DomainTabBar
         activeDomain={activeDomain.id}
-        notes={notes}
+        notes={STUDY_TRACK_LESSONS}
         onSelectDomain={(domain) => {
-          setSelectedNoteId(null);
+          selectLesson(null);
           onSelectDomain(domain);
         }}
       />
@@ -93,10 +79,8 @@ export function StudyTrackView({
             notes={domainNotes}
             activeNoteId={activeNote?.id ?? null}
             search={search}
-            loading={loading}
-            error={error}
             onSearchChange={setSearch}
-            onSelectNote={(note) => setSelectedNoteId(note.id)}
+            onSelectNote={(note) => selectLesson(note.id)}
           />
         )}
 
@@ -109,7 +93,7 @@ export function StudyTrackView({
             onToggleSidebar={() => setSidebarOpen((open) => !open)}
             onSelectLessonIndex={(idx) => {
               const target = domainNotes[idx];
-              if (target) setSelectedNoteId(target.id);
+              if (target) selectLesson(target.id);
             }}
           />
         ) : (

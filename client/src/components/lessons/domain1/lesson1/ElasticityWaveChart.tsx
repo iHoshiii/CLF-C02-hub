@@ -1,4 +1,4 @@
-import { ELASTICITY_STEPS } from '../data/elasticitySteps';
+import { ELASTICITY_STEPS } from '../../../../data/domain1/elasticitySteps';
 
 interface ElasticityWaveChartProps {
   activeIdx: number;

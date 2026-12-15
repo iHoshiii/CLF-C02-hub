@@ -1,17 +1,17 @@
 import type { AwsDomain, PublicSection } from '../types/aws';
 import { useDirectionalState } from '../hooks/useDirectionalState';
-import { PublicHeader } from '../components/PublicHeader';
+import { PublicHeader } from '../components/common/PublicHeader';
 import { ExamOverviewView } from '../components/overview/ExamOverviewView';
-import { StudyTrackView } from '../components/StudyTrackView';
-import { PracticeExamView } from '../components/PracticeExamView';
+import { StudyTrackView } from '../components/study-track/StudyTrackView';
+import { PracticeExamView } from '../components/exam/PracticeExamView';
 
 const SECTION_ORDER: readonly PublicSection[] = ['overview', 'track', 'exam'];
 const DOMAIN_ORDER: readonly AwsDomain[] = ['CloudConcepts', 'Security', 'Technology', 'Billing'];
 
 // Viewport-locked AWS console shell with directional transitions.
 export function StudyHubPage() {
-  const section = useDirectionalState(SECTION_ORDER, 'overview', 'horizontal');
-  const domain = useDirectionalState(DOMAIN_ORDER, 'CloudConcepts', 'horizontal');
+  const section = useDirectionalState(SECTION_ORDER, 'overview', 'horizontal', 'section');
+  const domain = useDirectionalState(DOMAIN_ORDER, 'CloudConcepts', 'horizontal', 'domain');
 
   const handleOpenDomainTrack = (targetDomain: AwsDomain) => {
     domain.setValue(targetDomain);

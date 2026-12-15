@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ServerRackGraphic } from './ServerRackGraphic';
+import { ServerRackGraphic } from '../../../common/ServerRackGraphic';
 
 const TOTAL_LOOPS = 3;
 

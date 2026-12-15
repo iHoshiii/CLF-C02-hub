@@ -1,5 +1,5 @@
-import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
-import type { PublicSection } from '../types/aws';
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
+import type { PublicSection } from '../../types/aws';
 
 interface PublicHeaderProps {
   activeSection: PublicSection;

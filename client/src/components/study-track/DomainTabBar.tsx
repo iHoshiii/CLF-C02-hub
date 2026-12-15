@@ -1,7 +1,7 @@
-import { CLF_C02_DOMAINS } from '../data/clfC02Domains';
-import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
-import type { ReviewerNote } from '../types/api';
-import type { AwsDomain } from '../types/aws';
+import { CLF_C02_DOMAINS } from '../../data/clfC02Domains';
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
+import type { ReviewerNote } from '../../types/api';
+import type { AwsDomain } from '../../types/aws';
 
 interface DomainTabBarProps {
   activeDomain: AwsDomain;
