@@ -22,7 +22,7 @@ const TAB_ORDER: readonly OverviewTab[] = ['about', 'domains', 'sample', 'traps'
 
 // AWS-styled underline tab bar with orange gliding bar and directional transitions.
 export function ExamOverviewView({ onOpenDomainTrack, onSelectSection }: ExamOverviewViewProps) {
-  const tab = useDirectionalState(TAB_ORDER, 'about', 'horizontal');
+  const tab = useDirectionalState(TAB_ORDER, 'about', 'horizontal', 'tab');
   const { containerRef, registerItem, rect } = useSlidingIndicator(tab.value);
 
   return (

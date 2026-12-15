@@ -1,14 +1,20 @@
 import { useCallback, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 type Axis = 'horizontal' | 'vertical';
 type Direction = 'initial' | 'forward' | 'backward';
 
-// Tracks state and directional animation class based on index order along an axis.
+// Tracks directional transition state and optionally persists the active value in URL search params.
 export function useDirectionalState<T extends string>(
   order: readonly T[],
-  initialValue: T,
-  axis: Axis
+  fallbackValue: T,
+  axis: Axis,
+  paramKey?: string
 ) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const fromUrl = paramKey ? searchParams.get(paramKey) : null;
+  const initialValue = fromUrl && order.includes(fromUrl as T) ? (fromUrl as T) : fallbackValue;
+
   const [state, setState] = useState<{ value: T; direction: Direction }>({
     value: initialValue,
     direction: 'initial',
@@ -17,9 +23,7 @@ export function useDirectionalState<T extends string>(
   const setValue = useCallback(
     (next: T) => {
       setState((prev) => {
-        if (prev.value === next) {
-          return prev;
-        }
+        if (prev.value === next) return prev;
         const prevIndex = order.indexOf(prev.value);
         const nextIndex = order.indexOf(next);
         return {
@@ -27,8 +31,19 @@ export function useDirectionalState<T extends string>(
           direction: nextIndex >= prevIndex ? 'forward' : 'backward',
         };
       });
+
+      if (paramKey) {
+        setSearchParams(
+          (prev) => {
+            const updated = new URLSearchParams(prev);
+            updated.set(paramKey, next);
+            return updated;
+          },
+          { replace: true }
+        );
+      }
     },
-    [order]
+    [order, paramKey, setSearchParams]
   );
 
   const enterClass =
