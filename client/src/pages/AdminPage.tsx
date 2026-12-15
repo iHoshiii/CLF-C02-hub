@@ -1,28 +1,24 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AdminApprovalTab } from '../components/admin/AdminApprovalTab';
 import { AdminImportTab } from '../components/admin/AdminImportTab';
 import { AdminQuestionsTab } from '../components/admin/AdminQuestionsTab';
-import { AdminReviewersTab } from '../components/admin/AdminReviewersTab';
 import { AdminSignInView } from '../components/admin/AdminSignInView';
 import { useDirectionalState } from '../hooks/useDirectionalState';
 import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 
-type AdminTab = 'reviewers' | 'questions' | 'import' | 'queue';
+type AdminTab = 'questions' | 'import';
 
 const ADMIN_TABS: { id: AdminTab; label: string }[] = [
-  { id: 'reviewers', label: 'Reviewers & track' },
   { id: 'questions', label: 'Question bank' },
   { id: 'import', label: 'AI bulk import' },
-  { id: 'queue', label: 'Approval queue' },
 ];
 
-const TAB_ORDER: readonly AdminTab[] = ['reviewers', 'questions', 'import', 'queue'];
+const TAB_ORDER: readonly AdminTab[] = ['questions', 'import'];
 
-// Calm AWS Admin console at "/admin" with full JWT-protected CRUD tabs.
+// Calm AWS Admin console at "/admin" for JWT-protected exam question management.
 export function AdminPage() {
   const [token, setToken] = useState<string>(() => sessionStorage.getItem('admin_token') ?? '');
-  const tab = useDirectionalState(TAB_ORDER, 'reviewers', 'horizontal');
+  const tab = useDirectionalState(TAB_ORDER, 'questions', 'horizontal', 'tab');
   const { containerRef, registerItem, rect } = useSlidingIndicator(tab.value);
 
   const handleAuthenticated = (accessToken: string) => {
@@ -95,10 +91,8 @@ export function AdminPage() {
         </div>
 
         <div key={tab.value} className={`${tab.enterClass} min-h-0 flex-1 overflow-hidden`}>
-          {tab.value === 'reviewers' && <AdminReviewersTab token={token} />}
           {tab.value === 'questions' && <AdminQuestionsTab token={token} />}
           {tab.value === 'import' && <AdminImportTab token={token} />}
-          {tab.value === 'queue' && <AdminApprovalTab token={token} />}
         </div>
       </main>
     </div>
