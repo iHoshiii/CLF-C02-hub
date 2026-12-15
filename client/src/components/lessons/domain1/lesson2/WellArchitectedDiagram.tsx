@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { WELL_ARCHITECTED_PILLARS } from '../data/wellArchitectedPillars';
-import '../styles/well-architected.css';
+import { WELL_ARCHITECTED_PILLARS } from '../../../../data/domain1/wellArchitectedPillars';
+import '../../../../styles/well-architected.css';
 import { WellArchitectedDetailCard } from './WellArchitectedDetailCard';
 
 const BOX_W = 148;

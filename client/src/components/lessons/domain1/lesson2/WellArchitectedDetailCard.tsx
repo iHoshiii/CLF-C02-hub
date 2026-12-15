@@ -1,11 +1,11 @@
-import type { WellArchitectedPillar } from '../data/wellArchitectedPillars';
+import type { WellArchitectedPillar } from '../../../../data/domain1/wellArchitectedPillars';
 
 interface WellArchitectedDetailCardProps {
   pillar: WellArchitectedPillar;
   onClose: () => void;
 }
 
-// Pop-in left card showing Simple Focus and Exam Keywords for the chosen pillar.
+// Pop-in card showing Focus and plain-English Key Practices for the selected pillar.
 export function WellArchitectedDetailCard({ pillar, onClose }: WellArchitectedDetailCardProps) {
   return (
     <div
@@ -33,14 +33,16 @@ export function WellArchitectedDetailCard({ pillar, onClose }: WellArchitectedDe
       <div className="space-y-4 p-5">
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-[#545b64]">Focus</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#16191f]">{pillar.simpleFocus}</p>
+          <p className="mt-1 text-sm leading-relaxed text-[#16191f]">{pillar.simpleFocus}</p>
         </div>
 
-        <div className="border-t border-[#eaeded] pt-4">
-          <p className="text-xs font-bold uppercase tracking-wide text-[#545b64]">Keywords</p>
-          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[#414d5c]">
-            {pillar.examKeywords.map((keyword) => (
-              <li key={keyword}>{keyword}</li>
+        <div className="border-t border-[#eaeded] pt-3.5">
+          <p className="text-xs font-bold uppercase tracking-wide text-[#545b64]">Keywords &amp; Practices</p>
+          <ul className="mt-2 space-y-2 text-xs leading-relaxed text-[#414d5c]">
+            {pillar.practices.map((item) => (
+              <li key={item.term}>
+                <strong className="text-[#16191f]">{item.term}</strong> ({item.meaning})
+              </li>
             ))}
           </ul>
         </div>
