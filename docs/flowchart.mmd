@@ -1,0 +1,23 @@
+flowchart TD
+    subgraph UserFlow["User Dashboard (Public)"]
+        U1["Open User Dashboard"] --> U2{"Choose Action"}
+        U2 -->|"Follow Track"| U3["View Your Official AWS Study Track"]
+        U2 -->|"Read Reviewers"| U4["Browse Approved Reviewers (Official + Community)"]
+        U2 -->|"Generate Exam"| U5["Pick Domain(s) & Count -> Take Practice Exam -> Score & Explanations"]
+        U2 -->|"Upload Reviewer"| U6["Submit Reviewer Form (Title, Markdown, Domain, Contributor Name)"]
+        U6 --> U7["POST /api/reviewers/submit (Saved as Pending)"]
+    end
+
+    subgraph AdminFlow["Admin Dashboard (JWT Protected)"]
+        A1["Review AWS Tutorial -> Prompt AI to Add Content"] --> A2["Publish Official Reviewer, Study Track & Exam Questions"]
+        U7 --> Q["Admin Approval Queue (Pending Submissions)"]
+        Q --> Decision{"Review Submission"}
+        Decision -->|"Approve (Optional Edit)"| Approve["PATCH /api/admin/reviewers/:id/approve -> Goes Live"]
+        Decision -->|"Reject"| Reject["PATCH /api/admin/reviewers/:id/reject -> Hidden/Removed"]
+    end
+
+    A2 --> DB[("Azure SQL Database")]
+    Approve --> DB
+    DB --> U3
+    DB --> U4
+    DB --> U5

@@ -1,0 +1,22 @@
+flowchart TB
+    User["You (Browser)"]
+
+    subgraph Frontend["Frontend (client/) — Azure Static Web Apps (Free)"]
+        UI["React + Vite + TypeScript + Tailwind"]
+        MD["Markdown Renderer (react-markdown + remark-gfm)"]
+        UI --- MD
+    end
+
+    subgraph Backend["Backend (src/) — Azure App Service (F1 Free)"]
+        API["ASP.NET Core 11.0 Web API"]
+        EF["Entity Framework Core 11 (EnableRetryOnFailure)"]
+        API --> EF
+    end
+
+    subgraph Database["Database — Azure SQL Database (Free Serverless)"]
+        SQL[("SQL Server (Auto-Pause on Idle)")]
+    end
+
+    User -->|"HTTPS"| UI
+    UI -->|"REST JSON (/api/notes)"| API
+    EF -->|"TDS / Encrypted SQL"| SQL
