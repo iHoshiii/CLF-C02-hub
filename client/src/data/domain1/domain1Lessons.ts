@@ -67,6 +67,8 @@ export const DOMAIN_1_LESSONS: ReviewerNote[] = [
     title: 'Lesson 4: Cloud Economics (TCO & CapEx vs. OpEx)',
     sourceUrl: 'https://aws.amazon.com/economics/',
     contentMarkdown: [
+      '[[widget:cloud-economics-video]]',
+      '',
       '[[widget:cloud-economics-capex]]',
       '',
       '[[widget:cloud-economics-terms]]',

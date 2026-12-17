@@ -15,6 +15,7 @@ import { SevenRsVideoBlock } from '../lessons/domain1/lesson3/SevenRsVideoBlock'
 import { StorageBackupsVisual } from '../lessons/domain1/lesson3/StorageBackupsVisual';
 import { CloudEconomicsCapExModel } from '../lessons/domain1/lesson4/CloudEconomicsCapExModel';
 import { CloudEconomicsTermsGrid } from '../lessons/domain1/lesson4/CloudEconomicsTermsGrid';
+import { CloudEconomicsVideoBlock } from '../lessons/domain1/lesson4/CloudEconomicsVideoBlock';
 
 interface LessonContentRendererProps {
   content: string;
@@ -58,6 +59,7 @@ export function LessonContentRenderer({ content }: LessonContentRendererProps) {
         if (part.value === 'migration-tools') return <MigrationToolsGrid key={`w-${idx}`} />;
         if (part.value === 'core-databases') return <CoreDatabasesCards key={`w-${idx}`} />;
         if (part.value === 'storage-backups') return <StorageBackupsVisual key={`w-${idx}`} />;
+        if (part.value === 'cloud-economics-video') return <CloudEconomicsVideoBlock key={`w-${idx}`} />;
         if (part.value === 'cloud-economics-capex') return <CloudEconomicsCapExModel key={`w-${idx}`} />;
         if (part.value === 'cloud-economics-terms') return <CloudEconomicsTermsGrid key={`w-${idx}`} />;
         return null;
