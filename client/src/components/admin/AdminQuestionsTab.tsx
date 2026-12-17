@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   createAdminQuestion,
   deleteAdminQuestion,
@@ -6,81 +7,71 @@ import {
   updateAdminQuestion,
 } from '../../lib/adminApi';
 import type { AdminExamQuestion, AdminUpsertQuestionPayload } from '../../types/api';
+import { AdminQuestionListSkeleton } from '../common/SkeletonLoaders';
 import { AdminQuestionForm } from './AdminQuestionForm';
 
 interface AdminQuestionsTabProps {
   token: string;
 }
 
-// Manages the practice exam question bank for authenticated admins.
+// TanStack Query cached exam question bank with skeleton loading and automatic cache updates.
 export function AdminQuestionsTab({ token }: AdminQuestionsTabProps) {
-  const [questions, setQuestions] = useState<AdminExamQuestion[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const qc = useQueryClient();
   const [editing, setEditing] = useState<AdminExamQuestion | 'new' | null>(null);
-  const [saving, setSaving] = useState(false);
+  const [actionError, setActionError] = useState('');
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await fetchAdminQuestions(token);
-      setQuestions(data);
-      setError('');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load questions.');
-    } finally {
-      setLoading(false);
-    }
-  }, [token]);
+  const { data: questions = [], isLoading, error } = useQuery({
+    queryKey: ['admin-questions'],
+    queryFn: () => fetchAdminQuestions(token),
+  });
 
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  const handleSave = async (payload: AdminUpsertQuestionPayload) => {
-    setSaving(true);
-    setError('');
-    try {
-      if (editing === 'new') {
-        await createAdminQuestion(token, payload);
-      } else if (editing) {
-        await updateAdminQuestion(token, editing.id, payload);
-      }
+  const saveMutation = useMutation({
+    mutationFn: (payload: AdminUpsertQuestionPayload) =>
+      editing === 'new'
+        ? createAdminQuestion(token, payload)
+        : updateAdminQuestion(token, (editing as AdminExamQuestion).id, payload),
+    onSuccess: () => {
       setEditing(null);
-      await load();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Save failed.');
-    } finally {
-      setSaving(false);
-    }
-  };
+      setActionError('');
+      void qc.invalidateQueries({ queryKey: ['admin-questions'] });
+    },
+    onError: (err) => setActionError(err instanceof Error ? err.message : 'Save failed.'),
+  });
 
-  const handleDelete = async (id: number) => {
-    try {
-      await deleteAdminQuestion(token, id);
-      setQuestions((prev) => prev.filter((q) => q.id !== id));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Delete failed.');
-    }
-  };
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => deleteAdminQuestion(token, id),
+    onSuccess: (_, id) => {
+      setActionError('');
+      qc.setQueryData<AdminExamQuestion[]>(['admin-questions'], (prev) =>
+        prev ? prev.filter((q) => q.id !== id) : []
+      );
+    },
+    onError: (err) => setActionError(err instanceof Error ? err.message : 'Delete failed.'),
+  });
 
   if (editing !== null) {
     return (
       <AdminQuestionForm
         initial={editing === 'new' ? null : editing}
-        saving={saving}
-        onSave={handleSave}
+        saving={saveMutation.isPending}
+        onSave={async (payload) => {
+          await saveMutation.mutateAsync(payload);
+        }}
         onCancel={() => setEditing(null)}
       />
     );
   }
 
+  const displayError = actionError || (error instanceof Error ? error.message : '');
+
   return (
     <div className="aws-card flex h-full min-h-0 flex-col overflow-hidden">
       <div className="aws-card-header flex shrink-0 items-center justify-between px-5 py-3">
         <div>
-          <h2 className="text-sm font-bold text-[#0f141a]">Exam question bank</h2>
-          <p className="text-xs text-[#5f6b7a]">{questions.length} total question(s)</p>
+          <h2 className="text-sm font-bold text-[#16191f]">Exam question bank</h2>
+          <p className="text-xs text-[#545b64]">
+            {isLoading ? 'Loading questions...' : `${questions.length} total question(s)`}
+          </p>
         </div>
         <button type="button" onClick={() => setEditing('new')} className="aws-btn-primary px-4 py-1.5 text-xs">
           New question
@@ -88,24 +79,28 @@ export function AdminQuestionsTab({ token }: AdminQuestionsTabProps) {
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
-        {loading && <p className="text-sm text-[#5f6b7a]">Loading...</p>}
-        {error && <p className="mb-3 text-xs font-bold text-[#db0000]">{error}</p>}
-        {!loading && questions.length === 0 && (
-          <p className="text-sm text-[#5f6b7a]">No questions yet. Add one here or use AI Bulk Import.</p>
+        {isLoading && <AdminQuestionListSkeleton />}
+        {displayError && <p className="mb-3 text-xs font-bold text-[#d13212]">{displayError}</p>}
+        {!isLoading && questions.length === 0 && (
+          <p className="text-sm text-[#545b64]">No questions yet. Add one here or use AI Bulk Import.</p>
         )}
 
-        <div className="divide-y divide-[#e9ebed]">
+        <div className="divide-y divide-[#eaeded]">
           {questions.map((q) => (
             <div key={q.id} className="flex items-start justify-between gap-4 py-3">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-[#0f141a]">{q.questionText}</p>
-                <p className="mt-0.5 text-xs text-[#5f6b7a]">
+                <p className="text-sm font-bold text-[#16191f]">{q.questionText}</p>
+                <p className="mt-0.5 text-xs text-[#545b64]">
                   {q.awsDomain} · Answer: {q.correctOption} · {q.isPublished ? 'Published' : 'Draft'}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-3">
-                <button type="button" onClick={() => setEditing(q)} className="text-xs font-bold text-[#006ce0] hover:underline">Edit</button>
-                <button type="button" onClick={() => void handleDelete(q.id)} className="text-xs font-bold text-[#db0000] hover:underline">Delete</button>
+                <button type="button" onClick={() => setEditing(q)} className="text-xs font-bold text-[#0073bb] hover:text-[#005276] hover:underline">
+                  Edit
+                </button>
+                <button type="button" onClick={() => deleteMutation.mutate(q.id)} className="text-xs font-bold text-[#d13212] hover:underline">
+                  Delete
+                </button>
               </div>
             </div>
           ))}

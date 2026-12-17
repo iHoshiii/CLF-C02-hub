@@ -125,6 +125,8 @@ public static class PublicReviewerEndpoints
 
             return Results.Created($"/api/reviewers/{note.Id}", ReviewerNoteDto.FromEntity(note));
         })
+        // Restricted to authenticated admins until public community submissions are re-enabled.
+        .RequireAuthorization()
         .RequireRateLimiting(RateLimitingExtensions.PublicSubmissionPolicy)
         .WithName("SubmitCommunityReviewer")
         .WithTags("Public Reviewers");

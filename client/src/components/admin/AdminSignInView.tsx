@@ -6,7 +6,7 @@ interface AdminSignInViewProps {
   onAuthenticated: (token: string) => void;
 }
 
-// Pure Cloudscape Visual Refresh sign-in gate wired to POST /api/admin/login.
+// Calm AWS admin sign-in gate wired to POST /api/admin/login.
 export function AdminSignInView({ onAuthenticated }: AdminSignInViewProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -29,11 +29,11 @@ export function AdminSignInView({ onAuthenticated }: AdminSignInViewProps) {
   };
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f6f6f7] text-[#0f141a]">
-      <header className="h-14 shrink-0 border-b border-[#414d5c] bg-[#0f1b2a] text-[#fbfbfb]">
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f2f3f3] text-[#16191f]">
+      <header className="h-14 shrink-0 border-b border-[#37475a] bg-[#232f3e] text-white">
         <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-6 sm:px-8">
           <span className="text-base font-bold tracking-tight sm:text-lg">CLF-C02 Hub Admin</span>
-          <Link to="/" className="text-sm font-semibold text-[#d1d5db] hover:text-white hover:underline">
+          <Link to="/" className="text-sm font-semibold text-[#d5dbdb] hover:text-white hover:underline">
             Back to CLF-C02 Hub
           </Link>
         </div>
@@ -42,12 +42,12 @@ export function AdminSignInView({ onAuthenticated }: AdminSignInViewProps) {
       <div className="flex flex-1 items-center justify-center px-5">
         <div className="aws-card aws-panel-enter w-full max-w-sm overflow-hidden">
           <div className="aws-card-header px-6 py-4">
-            <h1 className="text-xl font-bold text-[#0f141a]">Sign in</h1>
-            <p className="mt-0.5 text-xs text-[#5f6b7a]">Authenticate via POST /api/admin/login</p>
+            <h1 className="text-xl font-bold text-[#16191f]">Sign in</h1>
+            <p className="mt-0.5 text-xs text-[#545b64]">Authenticate via POST /api/admin/login</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4 p-6">
-            <label className="block text-xs font-bold text-[#0f141a]">
+            <label className="block text-xs font-bold text-[#16191f]">
               Admin email
               <input
                 type="email"
@@ -58,7 +58,7 @@ export function AdminSignInView({ onAuthenticated }: AdminSignInViewProps) {
               />
             </label>
 
-            <label className="block text-xs font-bold text-[#0f141a]">
+            <label className="block text-xs font-bold text-[#16191f]">
               Password
               <input
                 type="password"
@@ -70,7 +70,7 @@ export function AdminSignInView({ onAuthenticated }: AdminSignInViewProps) {
             </label>
 
             {error && (
-              <p className="rounded-[12px] border-2 border-[#db0000] bg-[#fff5f5] px-3 py-2 text-xs text-[#0f141a]">
+              <p className="rounded-[4px] border border-[#d13212] bg-[#fdf3f1] px-3 py-2 text-xs text-[#16191f]">
                 {error}
               </p>
             )}

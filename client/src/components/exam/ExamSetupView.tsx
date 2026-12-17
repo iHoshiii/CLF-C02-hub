@@ -30,42 +30,42 @@ export function ExamSetupView({
       <div className="aws-card flex min-h-0 flex-col justify-between overflow-hidden lg:col-span-7">
         <div>
           <div className="aws-card-header px-6 py-4 2xl:px-7">
-            <h1 className="text-xl font-bold text-[#0f141a] 2xl:text-2xl">Practice Exam Generator</h1>
-            <p className="mt-0.5 text-xs text-[#5f6b7a] 2xl:text-sm">Select target domains and question count</p>
+            <h1 className="text-xl font-bold text-[#16191f] 2xl:text-2xl">Practice Exam Generator</h1>
+            <p className="mt-0.5 text-xs text-[#545b64] 2xl:text-sm">Select target domains and question count</p>
           </div>
 
           <div className="px-6 pt-4 2xl:px-7 2xl:pt-5">
-            <div className="divide-y divide-[#e9ebed] rounded-[8px] border border-[#d5dbdb]">
+            <div className="divide-y divide-[#eaeded] rounded-[4px] border border-[#d5dbdb]">
               {CLF_C02_DOMAINS.map((domain) => (
                 <label
                   key={domain.id}
-                  className="flex cursor-pointer items-center justify-between px-4 py-2.5 hover:bg-[#f8f9fa] 2xl:py-3"
+                  className="flex cursor-pointer items-center justify-between px-4 py-2.5 hover:bg-[#fafafa] 2xl:py-3"
                 >
                   <span className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={selectedDomains.includes(domain.id)}
                       onChange={() => onToggleDomain(domain.id)}
-                      className="h-4 w-4 accent-[#006ce0]"
+                      className="h-4 w-4 accent-[#232f3e]"
                     />
-                    <span className="text-sm font-semibold text-[#0f141a] 2xl:text-[15px]">{domain.label}</span>
+                    <span className="text-sm font-semibold text-[#16191f] 2xl:text-[15px]">{domain.label}</span>
                   </span>
-                  <span className="text-xs font-bold text-[#5f6b7a]">{domain.weight}%</span>
+                  <span className="text-xs font-bold text-[#545b64]">{domain.weight}%</span>
                 </label>
               ))}
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <span className="mr-2 text-sm font-bold text-[#414d5c]">Question count</span>
+              <span className="mr-2 text-sm font-bold text-[#545b64]">Question count</span>
               {QUESTION_COUNTS.map((option) => (
                 <button
                   key={option}
                   type="button"
                   onClick={() => onSelectCount(option)}
-                  className={`rounded-[8px] border-2 px-4 py-1.5 text-sm font-bold transition-all duration-150 active:scale-[0.96] ${
+                  className={`rounded-[4px] border px-4 py-1.5 text-sm font-bold transition-all duration-150 active:scale-[0.96] ${
                     count === option
-                      ? 'border-[#006ce0] bg-[#006ce0] text-white'
-                      : 'border-[#d5dbdb] bg-white text-[#0f141a] hover:border-[#006ce0]'
+                      ? 'border-[#232f3e] bg-[#232f3e] text-white'
+                      : 'border-[#d5dbdb] bg-white text-[#16191f] hover:border-[#879596] hover:bg-[#fafafa]'
                   }`}
                 >
                   {option}
@@ -84,16 +84,16 @@ export function ExamSetupView({
           >
             {loading ? 'Generating...' : 'Generate practice exam'}
           </button>
-          {error && <p className="aws-panel-enter text-xs font-semibold text-[#db0000]">{error}</p>}
+          {error && <p className="aws-panel-enter text-xs font-semibold text-[#d13212]">{error}</p>}
         </div>
       </div>
 
       <aside className="aws-card flex min-h-0 flex-col justify-between overflow-hidden lg:col-span-5">
         <div>
           <div className="aws-card-header px-6 py-4">
-            <h2 className="text-base font-bold text-[#0f141a]">How practice drills work</h2>
+            <h2 className="text-base font-bold text-[#16191f]">How practice drills work</h2>
           </div>
-          <div className="space-y-2.5 p-6 text-sm leading-relaxed text-[#414d5c]">
+          <div className="space-y-2.5 p-6 text-sm leading-relaxed text-[#545b64]">
             <p>Randomized published questions are fetched live from Azure SQL for your selected domains.</p>
             <p>
               Answers are graded server-side with your overall score, per-domain accuracy breakdown, and

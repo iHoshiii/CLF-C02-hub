@@ -1,30 +1,32 @@
 :root {
-  --aws-nav-bg: #0f1b2a;
-  --aws-nav-border: #414d5c;
+  --aws-nav-bg: #232f3e;
+  --aws-nav-border: #161e2d;
   --aws-orange: #ff9900;
-  --aws-bg-layout: #f6f6f7;
+  --aws-orange-hover: #ec7211;
+  --aws-bg-layout: #f2f3f3;
   --aws-bg-container: #ffffff;
-  --aws-bg-subtle: #f8f9fa;
+  --aws-bg-subtle: #fafafa;
+  --aws-bg-note: #f2f3f3;
   --aws-border-container: #d5dbdb;
-  --aws-border-divider: #e9ebed;
-  --aws-border-control: #7d8998;
-  --aws-text-heading: #0f141a;
+  --aws-border-divider: #eaeded;
+  --aws-border-control: #aab7b8;
+  --aws-text-heading: #16191f;
   --aws-text-body: #414d5c;
-  --aws-text-muted: #5f6b7a;
-  --aws-primary: #006ce0;
-  --aws-primary-hover: #0057b7;
-  --aws-primary-tint: #f0fbff;
-  --aws-success: #037f0c;
+  --aws-text-muted: #545b64;
+  --aws-link: #0073bb;
+  --aws-link-hover: #005276;
+  --aws-teal: #005276;
+  --aws-success: #1d8102;
   --aws-success-bg: #f2f8f0;
-  --aws-error: #db0000;
-  --aws-error-bg: #fff5f5;
-  --aws-shadow-container: 0 1px 1px 0 rgba(0, 28, 36, 0.14), 0 1px 3px 0 rgba(0, 28, 36, 0.06);
+  --aws-error: #d13212;
+  --aws-error-bg: #fdf3f2;
+  --aws-shadow-container: 0 1px 1px rgba(0, 28, 36, 0.08);
 }
 
 .aws-card {
   background-color: var(--aws-bg-container);
   border: 1px solid var(--aws-border-container);
-  border-radius: 16px;
+  border-radius: 8px;
   box-shadow: var(--aws-shadow-container);
 }
 
@@ -39,17 +41,17 @@
 }
 
 .aws-btn-primary {
-  background-color: var(--aws-primary);
-  color: #ffffff;
-  border: 2px solid var(--aws-primary);
+  background-color: var(--aws-orange);
+  color: var(--aws-text-heading);
+  border: 1px solid var(--aws-orange-hover);
   border-radius: 20px;
   font-weight: 700;
-  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  transition: background-color 150ms ease, transform 150ms ease;
 }
 
 .aws-btn-primary:hover {
-  background-color: var(--aws-primary-hover);
-  border-color: var(--aws-primary-hover);
+  background-color: var(--aws-orange-hover);
+  color: #ffffff;
 }
 
 .aws-btn-primary:active {
@@ -58,17 +60,16 @@
 
 .aws-btn-normal {
   background-color: var(--aws-bg-container);
-  color: var(--aws-primary);
-  border: 2px solid var(--aws-primary);
+  color: var(--aws-text-heading);
+  border: 1px solid var(--aws-text-muted);
   border-radius: 20px;
-  font-weight: 700;
-  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .aws-btn-normal:hover {
-  background-color: var(--aws-primary-tint);
-  color: var(--aws-primary-hover);
-  border-color: var(--aws-primary-hover);
+  background-color: var(--aws-bg-layout);
+  border-color: var(--aws-text-heading);
 }
 
 .aws-btn-normal:active {
@@ -76,21 +77,21 @@
 }
 
 .aws-alert-info {
-  background-color: var(--aws-primary-tint);
-  border: 2px solid var(--aws-primary);
-  border-radius: 12px;
+  background-color: var(--aws-bg-note);
+  border: 1px solid var(--aws-border-container);
+  border-radius: 6px;
 }
 
 .aws-input {
   background-color: var(--aws-bg-container);
-  border: 2px solid var(--aws-border-control);
-  border-radius: 8px;
+  border: 1px solid var(--aws-border-control);
+  border-radius: 4px;
   color: var(--aws-text-heading);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .aws-input:focus {
-  border-color: var(--aws-primary);
-  box-shadow: 0 0 0 2px rgba(0, 108, 224, 0.2);
+  border-color: var(--aws-link);
+  box-shadow: 0 0 0 1px var(--aws-link);
   outline: none;
 }

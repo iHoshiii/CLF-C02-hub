@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { CLF_C02_DOMAINS } from '../data/clfC02Domains';
-import { submitCommunityReviewer } from '../lib/publicApi';
-import type { AwsDomain } from '../types/aws';
+import { CLF_C02_DOMAINS } from '../../data/clfC02Domains';
+import { submitCommunityReviewer } from '../../lib/publicApi';
+import type { AwsDomain } from '../../types/aws';
 import { SubmitMarkdownPane } from './SubmitMarkdownPane';
 
 const MAX_MARKDOWN_LENGTH = 25_000;
@@ -53,12 +53,12 @@ export function SubmitNoteView() {
       <div className="aws-card flex min-h-0 flex-col justify-between overflow-hidden lg:col-span-5">
         <div>
           <div className="aws-card-header px-5 py-3.5 2xl:px-6 2xl:py-4">
-            <h1 className="text-base font-bold text-[#0f141a] 2xl:text-lg">Submit reviewer note</h1>
-            <p className="mt-0.5 text-xs text-[#5f6b7a]">New submissions stay hidden until approved by admin</p>
+            <h1 className="text-base font-bold text-[#16191f] 2xl:text-lg">Submit reviewer note</h1>
+            <p className="mt-0.5 text-xs text-[#545b64]">New submissions stay hidden until approved by admin</p>
           </div>
 
           <div className="space-y-2.5 p-5 2xl:space-y-3.5 2xl:p-6">
-            <label className="block text-xs font-bold text-[#0f141a]">
+            <label className="block text-xs font-bold text-[#16191f]">
               Title
               <input
                 type="text"
@@ -71,7 +71,7 @@ export function SubmitNoteView() {
               />
             </label>
 
-            <label className="block text-xs font-bold text-[#0f141a]">
+            <label className="block text-xs font-bold text-[#16191f]">
               AWS domain
               <select
                 value={domain}
@@ -86,7 +86,7 @@ export function SubmitNoteView() {
               </select>
             </label>
 
-            <label className="block text-xs font-bold text-[#0f141a]">
+            <label className="block text-xs font-bold text-[#16191f]">
               Contributor name
               <input
                 type="text"
@@ -99,7 +99,7 @@ export function SubmitNoteView() {
               />
             </label>
 
-            <label className="block text-xs font-bold text-[#0f141a]">
+            <label className="block text-xs font-bold text-[#16191f]">
               Source URL (optional)
               <input
                 type="url"
@@ -116,8 +116,8 @@ export function SubmitNoteView() {
           <button type="submit" disabled={submitting} className="aws-btn-primary w-full px-4 py-2 text-xs disabled:opacity-60 2xl:text-sm">
             {submitting ? 'Submitting...' : 'Submit for review'}
           </button>
-          {success && <p className="aws-panel-enter text-xs font-semibold text-[#037f0c]">{success}</p>}
-          {error && <p className="aws-panel-enter text-xs font-semibold text-[#db0000]">{error}</p>}
+          {success && <p className="aws-panel-enter text-xs font-semibold text-[#1d8102]">{success}</p>}
+          {error && <p className="aws-panel-enter text-xs font-semibold text-[#d13212]">{error}</p>}
         </div>
       </div>
 

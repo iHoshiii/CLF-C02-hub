@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { bulkImportTopic } from '../../lib/adminApi';
 
 interface AdminImportTabProps {
@@ -37,6 +38,7 @@ const SAMPLE_IMPORT_JSON = JSON.stringify(
 
 // AI-friendly JSON bulk import tab calling POST /api/admin/import in one request.
 export function AdminImportTab({ token }: AdminImportTabProps) {
+  const qc = useQueryClient();
   const [rawJson, setRawJson] = useState(SAMPLE_IMPORT_JSON);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState('');
@@ -59,6 +61,7 @@ export function AdminImportTab({ token }: AdminImportTabProps) {
       setResult(
         `Imported "${response.reviewer.title}" (#${response.reviewer.id}) with ${response.importedQuestionCount} linked question(s).`
       );
+      void qc.invalidateQueries({ queryKey: ['admin-questions'] });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Bulk import failed.');
     } finally {
@@ -70,13 +73,13 @@ export function AdminImportTab({ token }: AdminImportTabProps) {
     <form onSubmit={handleImport} className="aws-card flex h-full min-h-0 flex-col overflow-hidden">
       <div className="aws-card-header flex shrink-0 items-center justify-between px-5 py-3">
         <div>
-          <h2 className="text-sm font-bold text-[#0f141a]">AI-friendly bulk JSON import</h2>
-          <p className="text-xs text-[#5f6b7a]">POST /api/admin/import creates 1 reviewer note plus linked exam questions</p>
+          <h2 className="text-sm font-bold text-[#16191f]">AI-friendly bulk JSON import</h2>
+          <p className="text-xs text-[#545b64]">POST /api/admin/import creates 1 reviewer note plus linked exam questions</p>
         </div>
         <button
           type="button"
           onClick={() => setRawJson(SAMPLE_IMPORT_JSON)}
-          className="text-xs font-bold text-[#006ce0] hover:underline"
+          className="text-xs font-bold text-[#0073bb] hover:text-[#005276] hover:underline"
         >
           Load sample JSON
         </button>
@@ -93,8 +96,8 @@ export function AdminImportTab({ token }: AdminImportTabProps) {
 
       <div className="aws-card-footer flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 py-3">
         <div className="text-xs font-semibold">
-          {result && <span className="text-[#037f0c]">{result}</span>}
-          {error && <span className="text-[#db0000]">{error}</span>}
+          {result && <span className="text-[#1d8102]">{result}</span>}
+          {error && <span className="text-[#d13212]">{error}</span>}
         </div>
         <button type="submit" disabled={submitting} className="aws-btn-primary px-5 py-1.5 text-xs disabled:opacity-60">
           {submitting ? 'Importing...' : 'Import JSON'}

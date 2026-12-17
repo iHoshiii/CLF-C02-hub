@@ -1,18 +1,17 @@
 import type { AwsDomain, PublicSection } from '../types/aws';
 import { useDirectionalState } from '../hooks/useDirectionalState';
-import { PublicHeader } from '../components/PublicHeader';
+import { PublicHeader } from '../components/common/PublicHeader';
 import { ExamOverviewView } from '../components/overview/ExamOverviewView';
-import { StudyTrackView } from '../components/StudyTrackView';
-import { PracticeExamView } from '../components/PracticeExamView';
-import { SubmitNoteView } from '../components/SubmitNoteView';
+import { StudyTrackView } from '../components/study-track/StudyTrackView';
+import { PracticeExamView } from '../components/exam/PracticeExamView';
 
-const SECTION_ORDER: readonly PublicSection[] = ['overview', 'track', 'exam', 'submit'];
+const SECTION_ORDER: readonly PublicSection[] = ['overview', 'track', 'exam'];
 const DOMAIN_ORDER: readonly AwsDomain[] = ['CloudConcepts', 'Security', 'Technology', 'Billing'];
 
-// Viewport-locked pure AWS Cloudscape Visual Refresh shell with directional transitions.
+// Viewport-locked AWS console shell with directional transitions.
 export function StudyHubPage() {
-  const section = useDirectionalState(SECTION_ORDER, 'overview', 'horizontal');
-  const domain = useDirectionalState(DOMAIN_ORDER, 'CloudConcepts', 'vertical');
+  const section = useDirectionalState(SECTION_ORDER, 'overview', 'horizontal', 'section');
+  const domain = useDirectionalState(DOMAIN_ORDER, 'CloudConcepts', 'horizontal', 'domain');
 
   const handleOpenDomainTrack = (targetDomain: AwsDomain) => {
     domain.setValue(targetDomain);
@@ -20,10 +19,10 @@ export function StudyHubPage() {
   };
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f6f6f7] text-[#0f141a]">
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#f2f3f3] text-[#16191f]">
       <PublicHeader activeSection={section.value} onSelectSection={section.setValue} />
 
-      <main className="mx-auto min-h-0 w-full max-w-[1400px] flex-1 overflow-y-auto px-4 py-3 sm:px-8 lg:overflow-hidden 2xl:py-5">
+      <main className="min-h-0 w-full flex-1 overflow-y-auto px-4 py-3 sm:px-6 lg:overflow-hidden 2xl:px-8 2xl:py-4">
         <div key={section.value} className={`${section.enterClass} h-full min-h-0`}>
           {section.value === 'overview' && (
             <ExamOverviewView
@@ -36,11 +35,9 @@ export function StudyHubPage() {
               selectedDomain={domain.value}
               domainEnterClass={domain.enterClass}
               onSelectDomain={domain.setValue}
-              onSelectSection={section.setValue}
             />
           )}
           {section.value === 'exam' && <PracticeExamView onSelectSection={section.setValue} />}
-          {section.value === 'submit' && <SubmitNoteView />}
         </div>
       </main>
     </div>
